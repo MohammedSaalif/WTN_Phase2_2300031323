@@ -1,0 +1,17 @@
+# local agent files
+/AGENTS.md
+/README_FIRST.md
+/agent-docs/
+# build output and secrets
+target/
+node_modules/
+dist/
+build/
+.angular/
+uploads/
+.env
+*.log
+.idea/
+.vscode/
+*.class
+.DS_Store
