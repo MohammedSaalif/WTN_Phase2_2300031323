@@ -1,0 +1,6 @@
+Actual official MySQL --initialize-insecure --init-file offline SQL verification (no API server).
+PASS MySQL 8.4.10: schema day12_studentdb, table students, seeded rows=1
+PASS MySQL 8.4.10: schema day12_coursedb, table courses, seeded rows=1
+PASS MySQL 8.4.10: schema day12_marksdb, table marks, seeded rows=1
+PASS MySQL 8.4.10: student_registrations initially empty (zero actual received events; no Kafka integration claim)
+No MySQL network daemon/API or Postman screenshot verified; Unix socket startup denied separately.
