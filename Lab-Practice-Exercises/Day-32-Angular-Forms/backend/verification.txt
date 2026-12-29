@@ -1,0 +1,8 @@
+[Internal absolute workspace paths replaced with repository-relative prefixes.]
+Maven package exit 0 (29 December 2026)
+Verified packaged jar: day32-student-api-1.0.0.jar, 53037848 bytes
+Compiled packaged classes:
+BOOT-INF/classes/com/saalif/wtn/controller/StudentController.class
+BOOT-INF/classes/com/saalif/wtn/repository/StudentRepository.class
+BOOT-INF/classes/com/saalif/wtn/model/Student.class
+Actual MySQL offline verification: see database/verification.log. Networked API execution blocked by UNIX socket sandbox restriction.

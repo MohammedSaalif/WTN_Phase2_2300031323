@@ -1,0 +1,106 @@
+[Internal absolute workspace paths replaced with repository-relative prefixes.]
+Angular build for Day 32
+Node v24.24.0
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> day32-angular-forms@1.0.0 build
+> ng build --progress=false
+
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main.js             | main          | 300.79 kB |                77.41 kB
+polyfills.js        | polyfills     |  36.59 kB |                11.88 kB
+styles.css          | styles        | 883 bytes |               883 bytes
+
+                    | Initial total | 338.26 kB |                90.18 kB
+
+Application bundle generation complete. [43.561 seconds] - 2026-12-29T07:15:20.233Z
+
+Output location: <repo>/Lab-Practice-Exercises/Day-32-Angular-Forms/dist
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Build exit: 0
+
+Playwright real Chromium local app test: PASS
+Template-driven invalid field, error message, reactive valid form and enabled submit verified; no live API submit claim.
+
+Rebuild after enabling asynchronous change detection (Angular zone provider):
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> day32-angular-forms@1.0.0 build
+> ng build --progress=false
+
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main.js             | main          | 303.05 kB |                77.82 kB
+polyfills.js        | polyfills     |  36.59 kB |                11.88 kB
+styles.css          | styles        | 883 bytes |               883 bytes
+
+                    | Initial total | 340.52 kB |                90.59 kB
+
+Application bundle generation complete. [30.905 seconds] - 2026-12-29T07:20:05.034Z
+
+Output location: <repo>/Lab-Practice-Exercises/Day-32-Angular-Forms/dist
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Corrected build exit: 0
+
+Final build after adding explicit 8-second API timeout:
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> day32-angular-forms@1.0.0 build
+> ng build --progress=false
+
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main.js             | main          | 305.81 kB |                78.69 kB
+polyfills.js        | polyfills     |  36.59 kB |                11.88 kB
+styles.css          | styles        | 883 bytes |               883 bytes
+
+                    | Initial total | 343.28 kB |                91.46 kB
+
+Application bundle generation complete. [17.778 seconds] - 2026-12-29T07:24:30.558Z
+
+Output location: <repo>/Lab-Practice-Exercises/Day-32-Angular-Forms/dist
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Final build exit: 0
+
+Playwright real Chromium local app test: PASS
+Template-driven invalid field, error message, reactive valid form and enabled submit verified; no live API submit claim.
+
+Rebuild after explicitly marking asynchronous UI changes for check:
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> day32-angular-forms@1.0.0 build
+> ng build --progress=false
+
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main.js             | main          | 305.94 kB |                78.57 kB
+polyfills.js        | polyfills     |  36.59 kB |                11.88 kB
+styles.css          | styles        | 883 bytes |               883 bytes
+
+                    | Initial total | 343.41 kB |                91.34 kB
+
+Application bundle generation complete. [17.896 seconds] - 2026-12-29T07:26:49.825Z
+
+Output location: <repo>/Lab-Practice-Exercises/Day-32-Angular-Forms/dist
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Change detection build exit: 0
+
+Playwright real Chromium local app test: PASS
+Template-driven invalid field, error message, reactive valid form and enabled submit verified; no live API submit claim.
