@@ -1,0 +1,28 @@
+[Internal absolute workspace paths replaced with repository-relative prefixes.]
+Angular build for Day 29
+Node v24.24.0
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> day29-angular-lifecycle@1.0.0 build
+> ng build --progress=false
+
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main.js             | main          | 111.21 kB |                33.40 kB
+polyfills.js        | polyfills     |  36.59 kB |                11.88 kB
+styles.css          | styles        | 883 bytes |               883 bytes
+
+                    | Initial total | 148.68 kB |                46.17 kB
+
+Application bundle generation complete. [19.154 seconds] - 2026-12-29T07:11:16.927Z
+
+Output location: <repo>/Lab-Practice-Exercises/Day-29-Angular-Lifecycle/dist
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Build exit: 0
+
+Playwright real Chromium local app test: PASS
+Filter input triggers lifecycle; remove invokes ngOnDestroy. Console recorded: ngOnChanges All | ngOnInit | ngOnChanges CSE | ngOnDestroy: clearing timer
