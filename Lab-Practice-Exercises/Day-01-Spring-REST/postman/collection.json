@@ -1,13 +1,18 @@
 {
   "info": {
     "name": "Day-01-Spring-REST - Student Management API",
-    "description": "Postman v2.1 collection for Wipro TalentNext Day 01 Spring REST CRUD endpoints (http://localhost:8080).",
+    "description": "Repeatable Day 01 Spring REST CRUD collection. Each run creates a student, records the returned ID, reads and updates it, deletes it, and verifies a 404. No server restart is required between runs.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
       "key": "baseUrl",
       "value": "http://localhost:8080"
+    },
+    {
+      "key": "createdStudentId",
+      "value": "",
+      "type": "string"
     }
   ],
   "item": [
@@ -18,22 +23,26 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/students",
-          "host": ["{{baseUrl}}"],
-          "path": ["students"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students"
+          ]
         }
-      }
-    },
-    {
-      "name": "Get Student By ID",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/students/1",
-          "host": ["{{baseUrl}}"],
-          "path": ["students", "1"]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Student list is an array\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+            ]
+          }
         }
-      }
+      ]
     },
     {
       "name": "Create Student",
@@ -45,16 +54,88 @@
             "value": "application/json"
           }
         ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"studentName\": \"Rohan Deshmukh\",\n  \"department\": \"MECH\",\n  \"email\": \"rohan.deshmukh@example.edu\",\n  \"marks\": 85.0\n}"
-        },
         "url": {
           "raw": "{{baseUrl}}/students",
-          "host": ["{{baseUrl}}"],
-          "path": ["students"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Rohan Deshmukh\",\n  \"department\": \"MECH\",\n  \"email\": \"rohan.deshmukh@example.edu\",\n  \"marks\": 85.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         }
-      }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"createdStudentId\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "const s = pm.response.json();",
+              "pm.test(\"Server assigned student ID\", function () { pm.expect(s.studentId).to.be.a(\"number\").and.above(0); });",
+              "pm.test(\"Created fields match request\", function () { pm.expect(s.studentName).to.eql(\"Rohan Deshmukh\"); pm.expect(s.department).to.eql(\"MECH\"); pm.expect(s.email).to.eql(\"rohan.deshmukh@example.edu\"); pm.expect(s.marks).to.eql(85); });",
+              "if (pm.response.code === 201 && Number.isInteger(s.studentId)) { pm.collectionVariables.set(\"createdStudentId\", String(s.studentId)); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Created Student",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/{{createdStudentId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "{{createdStudentId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"createdStudentId\")) { throw new Error(\"Run Create Student first.\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const s = pm.response.json();",
+              "pm.test(\"Retrieved created student\", function () { pm.expect(String(s.studentId)).to.eql(pm.collectionVariables.get(\"createdStudentId\")); pm.expect(s.studentName).to.eql(\"Rohan Deshmukh\"); pm.expect(s.department).to.eql(\"MECH\"); pm.expect(s.email).to.eql(\"rohan.deshmukh@example.edu\"); pm.expect(s.marks).to.eql(85); });"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Update Student",
@@ -66,16 +147,87 @@
             "value": "application/json"
           }
         ],
+        "url": {
+          "raw": "{{baseUrl}}/students/{{createdStudentId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "{{createdStudentId}}"
+          ]
+        },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"studentName\": \"Rohan Deshmukh\",\n  \"department\": \"CSE\",\n  \"email\": \"rohan.d@example.edu\",\n  \"marks\": 92.5\n}"
-        },
-        "url": {
-          "raw": "{{baseUrl}}/students/5",
-          "host": ["{{baseUrl}}"],
-          "path": ["students", "5"]
+          "raw": "{\n  \"studentName\": \"Rohan Deshmukh\",\n  \"department\": \"CSE\",\n  \"email\": \"rohan.d@example.edu\",\n  \"marks\": 92.5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         }
-      }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"createdStudentId\")) { throw new Error(\"Run Create Student first.\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const s = pm.response.json();",
+              "pm.test(\"Updated fields and preserved student ID\", function () { pm.expect(String(s.studentId)).to.eql(pm.collectionVariables.get(\"createdStudentId\")); pm.expect(s.department).to.eql(\"CSE\"); pm.expect(s.email).to.eql(\"rohan.d@example.edu\"); pm.expect(s.marks).to.eql(92.5); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Updated Student",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/{{createdStudentId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "{{createdStudentId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"createdStudentId\")) { throw new Error(\"Run Create Student first.\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const s = pm.response.json();",
+              "pm.test(\"Update persists\", function () { pm.expect(String(s.studentId)).to.eql(pm.collectionVariables.get(\"createdStudentId\")); pm.expect(s.department).to.eql(\"CSE\"); pm.expect(s.email).to.eql(\"rohan.d@example.edu\"); pm.expect(s.marks).to.eql(92.5); });"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Delete Student",
@@ -83,23 +235,77 @@
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/students/5",
-          "host": ["{{baseUrl}}"],
-          "path": ["students", "5"]
+          "raw": "{{baseUrl}}/students/{{createdStudentId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "{{createdStudentId}}"
+          ]
         }
-      }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"createdStudentId\")) { throw new Error(\"Run Create Student first.\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const result = pm.response.json();",
+              "pm.test(\"Correct student deleted\", function () { pm.expect(result.message).to.eql(\"Student deleted successfully\"); pm.expect(String(result.studentId)).to.eql(pm.collectionVariables.get(\"createdStudentId\")); });"
+            ]
+          }
+        }
+      ]
     },
     {
-      "name": "Get Missing Student (404)",
+      "name": "Get Deleted Student (404)",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/students/999",
-          "host": ["{{baseUrl}}"],
-          "path": ["students", "999"]
+          "raw": "{{baseUrl}}/students/{{createdStudentId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "students",
+            "{{createdStudentId}}"
+          ]
         }
-      }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"createdStudentId\")) { throw new Error(\"Run Create Student first.\"); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+              "const error = pm.response.json();",
+              "pm.test(\"Deleted student is not found\", function () { pm.expect(error.status).to.eql(404); pm.expect(error.message).to.eql(\"Student not found with id: \" + pm.collectionVariables.get(\"createdStudentId\")); });"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

@@ -10,29 +10,28 @@
 | Exercise | What was done | Files |
 |---|---|---|
 | **Exercise 1:** Spring Boot Student Management REST API | Built a standalone Spring Boot app on port `8080` with `Student` (`studentId`, `studentName`, `department`, `email`, `marks`), layered into model, in-memory repository, service, controller, and exception handler. Implemented all 5 CRUD endpoints. | [pom.xml](pom.xml), [Day01StudentRestApplication.java](src/main/java/com/saalif/wtn/Day01StudentRestApplication.java), [Student.java](src/main/java/com/saalif/wtn/model/Student.java), [StudentRepository.java](src/main/java/com/saalif/wtn/repository/StudentRepository.java), [StudentService.java](src/main/java/com/saalif/wtn/service/StudentService.java), [StudentController.java](src/main/java/com/saalif/wtn/controller/StudentController.java), [StudentNotFoundException.java](src/main/java/com/saalif/wtn/exception/StudentNotFoundException.java), [GlobalExceptionHandler.java](src/main/java/com/saalif/wtn/exception/GlobalExceptionHandler.java) |
-| **Exercise 2:** Test all endpoints using Postman | Exported a Postman v2.1 collection covering all 5 CRUD endpoints plus a missing-ID `404` check, and verified every endpoint against the live running server with `curl`. Running inside the Postman UI and saving screenshots are pending manual steps. | [postman/collection.json](postman/collection.json) |
+| **Exercise 2:** Test all endpoints using Postman | Created a repeatable Postman v2.1 collection covering all 5 CRUD endpoints and a deleted-ID `404` check. A test script captures the server-assigned `createdStudentId`, reuses it for read/update/delete, then verifies deletion. Independently executed two iterations with Newman against one running server: 14 requests, 30 assertions, 0 failures. Postman UI screenshots remain pending. | [postman/collection.json](postman/collection.json) |
 
 > **Note:** Day 01 stores records in an in-memory `LinkedHashMap` inside `StudentRepository`, pre-seeded with 4 sample students. MySQL + Spring Data JPA persistence begins in Day 02.
 
 ## How to Run
 
-No environment variables or database are required for Day 01.
+Day 01 uses in-memory storage, so it does not require a database or environment variables.
 
+- **Prerequisites:** JDK 21 and Maven 3.9.x
 - **Port:** `8080`
 - **Build & test:**
   ```bash
   cd Lab-Practice-Exercises/Day-01-Spring-REST
+  java -version
+  mvn -v
   mvn test package
   ```
-- **Run (using JDK 21 on macOS if another JDK is default):**
+- **Run:**
   ```bash
-  JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-21.0.3+9/Contents/Home mvn spring-boot:run
+  java -jar target/day01-spring-rest-1.0.0.jar
   ```
-  Or run the packaged JAR:
-  ```bash
-  JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-21.0.3+9/Contents/Home \
-    java -jar target/day01-spring-rest-1.0.0.jar
-  ```
+  Alternatively, run `mvn spring-boot:run`. If macOS is using an older default JDK, set `JAVA_HOME="$(/usr/libexec/java_home -v 21)"` first.
 
 ## REST Endpoints
 
@@ -89,8 +88,29 @@ Response (`201 Created`):
 - `GET /students/999` → `HTTP/1.1 404` (`Student not found with id: 999`).
 - `GET /students/5` (after delete) → `HTTP/1.1 404` (`Student not found with id: 5`).
 
-### Screenshots (Manual Action Required)
-No screenshots have been captured yet because Postman is not installed on this machine. After installing Postman, import [postman/collection.json](postman/collection.json), run each request against `http://localhost:8080`, and save screenshots into `screenshots/` (for example `get-all.png`, `post-create.png`, `put-update.png`, `delete-student.png`, `get-404.png`).
+### Repeatable collection verification (Newman CLI, 29 December 2026)
+
+The collection at [postman/collection.json](postman/collection.json) has seven requests and 15 assertions per iteration. Run the application, then execute the collection from the Day-01 folder with Newman:
+
+```bash
+newman run postman/collection.json --iteration-count 2
+```
+
+Actual result against the independently built Spring Boot application: **2 iterations, 14 requests, 30 assertions, 0 failures**, without restarting the server. The first run created and deleted ID 5; the second created and deleted ID 6. The four seeded records remained. The collection checks the status and response fields; it does not depend on a specific student ID.
+
+### Screenshots (Postman UI evidence pending)
+
+Import [postman/collection.json](postman/collection.json) into the signed-in Postman desktop application. Start the backend on the same computer. Run the requests in order so that the Create Student response populates the collection variable `createdStudentId`. Save genuine screenshots with the method, URL, applicable body, response and status visible in `screenshots/`:
+
+- `01-get-all.png` — GET, 200
+- `02-post-create.png` — POST, 201
+- `03-get-created.png` — GET, 200
+- `04-put-update.png` — PUT, 200
+- `05-get-updated.png` — GET, 200
+- `06-delete-student.png` — DELETE, 200
+- `07-get-deleted-404.png` — GET, 404
+
+Newman output is actual CLI verification, **not** genuine Postman UI screenshot evidence. The private cloud API could not be reached by the separate browser. No screenshot was fabricated or captured in this audit.
 
 ## Explain It in Your Own Words (Viva Q&A)
 
