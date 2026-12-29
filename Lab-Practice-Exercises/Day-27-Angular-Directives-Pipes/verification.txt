@@ -1,0 +1,28 @@
+[Internal absolute workspace paths replaced with repository-relative prefixes.]
+Angular build for Day 27
+Node v24.24.0
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> day27-angular-directives-pipes@1.0.0 build
+> ng build --progress=false
+
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main.js             | main          | 200.85 kB |                56.52 kB
+polyfills.js        | polyfills     |  36.59 kB |                11.88 kB
+styles.css          | styles        | 883 bytes |               883 bytes
+
+                    | Initial total | 238.32 kB |                69.28 kB
+
+Application bundle generation complete. [233.175 seconds] - 2026-12-29T07:09:25.461Z
+
+Output location: <repo>/Lab-Practice-Exercises/Day-27-Angular-Directives-Pipes/dist
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Build exit: 0
+
+Playwright real Chromium local app test: PASS
+Department filter, uppercase pipe and @if empty state verified.
