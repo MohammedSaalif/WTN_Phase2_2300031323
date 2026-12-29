@@ -55,6 +55,4 @@ Each exercise is a standalone project. Follow the relevant README for exact comm
 
 ## Verification
 
-Each README distinguishes tested behavior from unresolved prerequisites or pending graphical screenshots; the presence of a folder does not imply verified completion. Required Postman UI evidence is not replaced by CLI logs.
-
-See [verification status](VERIFICATION_STATUS.md) and [remaining evidence guide](VERIFICATION_GUIDE.md).
+Each exercise README distinguishes tested behavior from pending graphical screenshots; per-day logs and screenshots live in each exercise's `evidence/`, `verification/`, or `screenshots/` folder. See [local Postman evidence (Days 01–04)](POSTMAN_LOCAL_EVIDENCE.md) and [capstone evidence](Capstone_Project/documentation/evidence.md).
