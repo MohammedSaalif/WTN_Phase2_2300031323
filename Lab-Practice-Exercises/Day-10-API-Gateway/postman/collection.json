@@ -1,0 +1,518 @@
+{
+  "info": {
+    "name": "Day-10 Student Management Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List students",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/students"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",function(){pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Nila Sen\",\n  \"department\": \"CSE\",\n  \"email\": \"nila@example.edu\",\n  \"marks\": 82.5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\",function(){pm.response.to.have.status(201);});",
+              "pm.collectionVariables.set(\"newStudentId\",String(pm.response.json().studentId));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read Student",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/students/{{newStudentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",function(){pm.response.to.have.status(200);});",
+              "pm.test(\"Correct ID\",()=>pm.expect(String(pm.response.json().studentId)).to.eql(pm.collectionVariables.get(\"newStudentId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Student",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/students/{{newStudentId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Nila Sen\",\n  \"department\": \"CSE\",\n  \"email\": \"nila@example.edu\",\n  \"marks\": 82.5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",function(){pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete Student",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/api/students/{{newStudentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 204\",function(){pm.response.to.have.status(204);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing Student",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/students/{{newStudentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404\",function(){pm.response.to.have.status(404);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Direct students comparison",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/students"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",function(){pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List courses",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/courses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",function(){pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Course",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/courses",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseName\": \"Operating Systems\",\n  \"credits\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\",function(){pm.response.to.have.status(201);});",
+              "pm.collectionVariables.set(\"newCourseId\",String(pm.response.json().courseId));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read Course",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/courses/{{newCourseId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",function(){pm.response.to.have.status(200);});",
+              "pm.test(\"Correct ID\",()=>pm.expect(String(pm.response.json().courseId)).to.eql(pm.collectionVariables.get(\"newCourseId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Course",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/courses/{{newCourseId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseName\": \"Operating Systems\",\n  \"credits\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",function(){pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete Course",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/api/courses/{{newCourseId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 204\",function(){pm.response.to.have.status(204);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing Course",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/courses/{{newCourseId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404\",function(){pm.response.to.have.status(404);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Direct courses comparison",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8082/courses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",function(){pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List marks",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/marks"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",function(){pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Mark",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/marks",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"marks\": 89.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\",function(){pm.response.to.have.status(201);});",
+              "pm.collectionVariables.set(\"newMarkId\",String(pm.response.json().markId));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read Mark",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/marks/{{newMarkId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",function(){pm.response.to.have.status(200);});",
+              "pm.test(\"Correct ID\",()=>pm.expect(String(pm.response.json().markId)).to.eql(pm.collectionVariables.get(\"newMarkId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Mark",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/marks/{{newMarkId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"marks\": 89.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",function(){pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete Mark",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/api/marks/{{newMarkId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 204\",function(){pm.response.to.have.status(204);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing Mark",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/marks/{{newMarkId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404\",function(){pm.response.to.have.status(404);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Direct marks comparison",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8083/marks"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",function(){pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Student retrieves courses through Feign",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/students/1/courses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",function(){pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eureka registry",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8761/eureka/apps"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",function(){pm.response.to.have.status(200);});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

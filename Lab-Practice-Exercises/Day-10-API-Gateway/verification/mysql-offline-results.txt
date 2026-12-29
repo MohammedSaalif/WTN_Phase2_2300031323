@@ -1,0 +1,5 @@
+Actual official MySQL --initialize-insecure --init-file offline SQL verification (no API server).
+PASS MySQL 8.4.10: schema day10_studentdb, table students, seeded rows=1
+PASS MySQL 8.4.10: schema day10_coursedb, table courses, seeded rows=1
+PASS MySQL 8.4.10: schema day10_marksdb, table marks, seeded rows=1
+No MySQL network daemon/API or Postman screenshot verified; Unix socket startup denied separately.
