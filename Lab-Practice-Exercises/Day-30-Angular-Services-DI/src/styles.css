@@ -1,0 +1,14 @@
+:root { font-family: Arial, sans-serif; color: #1c3043; background: #edf4f8; }
+body { margin: 0; }
+main { max-width: 960px; margin: 24px auto; padding: 24px; }
+section, article, form { background: white; padding: 18px; border: 1px solid #dae4eb; border-radius: 12px; margin: 12px 0; }
+h1,h2 { color: #173959; } header, footer, nav { background: #173959; color: white; padding: 16px; }
+header h1 { color: white; margin: 0; }
+nav a { color: white; margin-right: 16px; text-decoration: none; }
+a { color: #005f73; }
+label { display: block; margin-top: 10px; }
+input,select { border: 1px solid #9fb4c1; border-radius: 5px; padding: 9px; margin: 5px; max-width: 100%; }
+button { padding: 9px 13px; margin: 5px; border: 0; border-radius: 5px; background: #00788a; color: white; cursor: pointer; }
+button:disabled { background: #929ca2; cursor: default; }
+.error { color: #b91c1c; } .ok { color: #17643d; } .pass { color: #17643d; } .fail { color: #b91c1c; }
+table { border-collapse: collapse; width: 100%; } td, th { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
