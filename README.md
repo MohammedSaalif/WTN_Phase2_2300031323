@@ -56,3 +56,5 @@ Each exercise is a standalone project. Follow the relevant README for exact comm
 ## Verification and AI assistance
 
 This assignment was prepared with permitted AI-assisted development and independent testing. Each README distinguishes tested behavior from unresolved prerequisites or pending graphical screenshots; the presence of a folder does not imply verified completion. Required Postman UI evidence is not replaced by CLI logs.
+
+See [verification status](VERIFICATION_STATUS.md) and [remaining evidence guide](VERIFICATION_GUIDE.md).
