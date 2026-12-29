@@ -1,0 +1,115 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] course-service                                                     [jar]
+[INFO] marks-service                                                      [jar]
+[INFO] student-service                                                    [jar]
+[INFO] day8                                                               [pom]
+[INFO] 
+[INFO] -------------------< com.saalif.wtn:course-service >--------------------
+[INFO] Building course-service 1.0.0                                      [1/4]
+[INFO]   from src/course-service/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ course-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ course-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ course-service ---
+[INFO] skip non existing resourceDirectory WTN-FullStack-Practice/Lab-Practice-Exercises/Day-08-Monolith-to-Microservices/src/course-service/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ course-service ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ course-service ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ course-service ---
+[INFO] Building jar: WTN-FullStack-Practice/Lab-Practice-Exercises/Day-08-Monolith-to-Microservices/src/course-service/target/course-service-1.0.0.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.1:repackage (repackage) @ course-service ---
+[INFO] Replacing main artifact WTN-FullStack-Practice/Lab-Practice-Exercises/Day-08-Monolith-to-Microservices/src/course-service/target/course-service-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to WTN-FullStack-Practice/Lab-Practice-Exercises/Day-08-Monolith-to-Microservices/src/course-service/target/course-service-1.0.0.jar.original
+[INFO] 
+[INFO] --------------------< com.saalif.wtn:marks-service >--------------------
+[INFO] Building marks-service 1.0.0                                       [2/4]
+[INFO]   from src/marks-service/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ marks-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ marks-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ marks-service ---
+[INFO] skip non existing resourceDirectory WTN-FullStack-Practice/Lab-Practice-Exercises/Day-08-Monolith-to-Microservices/src/marks-service/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ marks-service ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ marks-service ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ marks-service ---
+[INFO] Building jar: WTN-FullStack-Practice/Lab-Practice-Exercises/Day-08-Monolith-to-Microservices/src/marks-service/target/marks-service-1.0.0.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.1:repackage (repackage) @ marks-service ---
+[INFO] Replacing main artifact WTN-FullStack-Practice/Lab-Practice-Exercises/Day-08-Monolith-to-Microservices/src/marks-service/target/marks-service-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to WTN-FullStack-Practice/Lab-Practice-Exercises/Day-08-Monolith-to-Microservices/src/marks-service/target/marks-service-1.0.0.jar.original
+[INFO] 
+[INFO] -------------------< com.saalif.wtn:student-service >-------------------
+[INFO] Building student-service 1.0.0                                     [3/4]
+[INFO]   from src/student-service/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ student-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ student-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ student-service ---
+[INFO] skip non existing resourceDirectory WTN-FullStack-Practice/Lab-Practice-Exercises/Day-08-Monolith-to-Microservices/src/student-service/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ student-service ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ student-service ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ student-service ---
+[INFO] Building jar: WTN-FullStack-Practice/Lab-Practice-Exercises/Day-08-Monolith-to-Microservices/src/student-service/target/student-service-1.0.0.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.1:repackage (repackage) @ student-service ---
+[INFO] Replacing main artifact WTN-FullStack-Practice/Lab-Practice-Exercises/Day-08-Monolith-to-Microservices/src/student-service/target/student-service-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to WTN-FullStack-Practice/Lab-Practice-Exercises/Day-08-Monolith-to-Microservices/src/student-service/target/student-service-1.0.0.jar.original
+[INFO] 
+[INFO] ------------------------< com.saalif.wtn:day8 >-------------------------
+[INFO] Building day8 1.0.0                                                [4/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for day8 1.0.0:
+[INFO] 
+[INFO] course-service ..................................... SUCCESS [02:22 min]
+[INFO] marks-service ...................................... SUCCESS [ 10.329 s]
+[INFO] student-service .................................... SUCCESS [  6.282 s]
+[INFO] day8 ............................................... SUCCESS [  0.001 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:45 min
+[INFO] Finished at: 2026-12-29T12:32:51+05:30
+[INFO] ------------------------------------------------------------------------
+
+[Cloud test directory prefixes redacted; output otherwise preserved.]

@@ -1,0 +1,5 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.saalif.wtn</groupId><artifactId>day8</artifactId><version>1.0.0</version><packaging>pom</packaging>
+    <modules><module>src/course-service</module><module>src/marks-service</module><module>src/student-service</module></modules>
+    </project>

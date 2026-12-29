@@ -1,0 +1,4 @@
+PASS: real Spring Boot app started and answered HTTP 404 for unmapped root path on port 8081
+PASS: real Spring Boot app started and answered HTTP 404 for unmapped root path on port 8082
+PASS: real Spring Boot app started and answered HTTP 404 for unmapped root path on port 8083
+Startup checks only; no MySQL-backed CRUD claim. MySQL socket startup is denied in this managed environment.

@@ -1,0 +1,25 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-29T12:34:14.224+05:30  INFO 7 --- [marks-service] [           main] com.saalif.wtn.MarkApplication           : Starting MarkApplication v1.0.0 using Java 21.0.13.1 with PID 7 (WTN-FullStack-Practice/Lab-Practice-Exercises/Day-08-Monolith-to-Microservices/src/marks-service/target/marks-service-1.0.0.jar started by agent in <isolated-test-workspace>)
+2026-12-29T12:34:14.251+05:30  INFO 7 --- [marks-service] [           main] com.saalif.wtn.MarkApplication           : No active profile set, falling back to 1 default profile: "default"
+2026-12-29T12:34:32.893+05:30  INFO 7 --- [marks-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8083 (http)
+2026-12-29T12:34:33.646+05:30  INFO 7 --- [marks-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-29T12:34:33.658+05:30  INFO 7 --- [marks-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-29T12:34:35.066+05:30  INFO 7 --- [marks-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 20356 ms
+2026-12-29T12:35:17.447+05:30  INFO 7 --- [marks-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8083 (http) with context path '/'
+2026-12-29T12:35:18.596+05:30  INFO 7 --- [marks-service] [           main] com.saalif.wtn.MarkApplication           : Started MarkApplication in 67.767 seconds (process running for 83.774)
+2026-12-29T12:35:26.688+05:30  INFO 7 --- [marks-service] [0.1-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-29T12:35:26.712+05:30  INFO 7 --- [marks-service] [0.1-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-29T12:35:26.778+05:30  INFO 7 --- [marks-service] [0.1-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 32 ms
+2026-12-29T12:35:32.189+05:30  INFO 7 --- [marks-service] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-29T12:35:34.262+05:30  INFO 7 --- [marks-service] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+
+[Cloud test directory prefixes redacted; output otherwise preserved.]
