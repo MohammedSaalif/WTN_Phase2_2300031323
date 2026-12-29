@@ -1,0 +1,47 @@
+const { chromium } = require('playwright-core');
+const { strict: assert } = require('node:assert');
+const path = require('node:path');
+if (!process.env.WTN_CHROMIUM_PATH) throw Error('Set WTN_CHROMIUM_PATH to your installed Chromium/Chrome executable.');
+(async () => {
+  const b=await chromium.launch({executablePath:process.env.WTN_CHROMIUM_PATH,headless:true,chromiumSandbox:true});
+  try {
+    const page=await b.newPage({viewport:{width:1280,height:900}});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    const base='http://127.0.0.1:4173';
+    page.setDefaultTimeout(120000);
+    const screenshotDir=path.resolve(__dirname,'../../screenshots');
+    await page.goto(base,{waitUntil:'domcontentloaded'});
+    await page.getByRole('heading',{name:'Property search, made simple.'}).waitFor();
+    await page.getByRole('heading',{name:'Find matching properties'}).waitFor();
+    await page.getByRole('textbox',{name:'City'}).fill('Vijayawada');
+    await page.getByLabel('Minimum price (₹)').fill('900');
+    await page.getByLabel('Maximum price (₹)').fill('100');
+    await page.getByRole('button',{name:'Search properties'}).click();
+    await page.getByText('Minimum price cannot exceed maximum price.').waitFor();
+    await page.screenshot({path:path.join(screenshotDir,'frontend-search-validation-backend-unavailable.png'),fullPage:true});
+    console.log('PASS: public search screen rendered; invalid budget rejected.');
+    await page.goto(base+'/register',{waitUntil:'domcontentloaded'});
+    await page.getByRole('heading',{name:'Create an account'}).waitFor();
+    const roles=await page.getByLabel('Account type').locator('option').allTextContents();
+    assert(roles.includes('Customer')&&roles.includes('Owner / agent')&&!roles.some(x=>x.includes('Admin')));
+    await page.getByLabel('Full name').fill('WTN UI test');
+    await page.getByLabel('Email address').fill('test@example.edu');
+    await page.getByLabel('Password (8–72 characters)').fill('StrongPass1!');
+    await page.getByLabel('Confirm password').fill('DifferentPass1!');
+    await page.getByRole('button',{name:'Create account'}).click();
+    await page.getByText('Enter your name and matching passwords of 8–72 characters.').waitFor();
+    await page.screenshot({path:path.join(screenshotDir,'frontend-registration-validation.png'),fullPage:true});
+    console.log('PASS: real registration form, valid role choices, mismatched password rejected.');
+    await page.goto(base+'/agent',{waitUntil:'domcontentloaded'});
+    await page.getByRole('heading',{name:'Sign in',exact:true}).waitFor();
+    assert(page.url().endsWith('/login'));
+    await page.goto(base+'/admin',{waitUntil:'domcontentloaded'});
+    await page.getByRole('heading',{name:'Sign in',exact:true}).waitFor();
+    assert(page.url().endsWith('/login'));
+    await page.screenshot({path:path.join(screenshotDir,'frontend-protected-route-login.png'),fullPage:true});
+    console.log('PASS: unauthenticated agent and admin routes redirect to login.');
+    assert.deepEqual(errors,[]);
+    console.log('PASS: no uncaught JavaScript exceptions in verified browser paths. Live DB/API acceptance not verified.');
+  } finally { await b.close(); }
+})().catch(e=>{console.error(e);process.exit(1)});

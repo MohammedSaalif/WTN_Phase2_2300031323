@@ -1,0 +1,18 @@
+
+> wtn-estate-frontend@1.0.0 test
+> node --test tests/*.test.js
+
+✔ listing sanitizes inputs and omits server-owned fields (2.731682ms)
+✔ listing rejects invalid price and geographical coordinates (1.28809ms)
+✔ search uses zero-based gateway paging and omits blanks (12.445101ms)
+✔ search rejects reversed budget and fractional bedrooms (1.49553ms)
+✔ site visits require a future local date-time and seconds (3.057454ms)
+✔ images only use the public property image API path (192.472706ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24940.473297

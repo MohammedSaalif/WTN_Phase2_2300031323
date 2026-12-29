@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { searchParams,propertyPayload,visitTime,imagePath,money } from '../src/validation.js';
+const fixture={title:' Park View ',description:'Two bedroom apartment',city:'Vijayawada',locality:'Benz Circle',address:'Sample Road',lat:'16.5',lng:'80.65',bhk:'2',type:'APARTMENT',purpose:'SALE',price:'5000000',agentId:99,status:'SOLD',images:[]};
+test('listing sanitizes inputs and omits server-owned fields',()=>{const result=propertyPayload(fixture);assert.equal(result.title,'Park View');assert.equal(result.bhk,2);assert.equal(result.price,5000000);assert.equal(result.lat,16.5);assert.equal(result.agentId,undefined);assert.equal(result.status,undefined);});
+test('listing rejects invalid price and geographical coordinates',()=>{assert.throws(()=>propertyPayload({...fixture,price:'0'}),/valid|positive/i);assert.throws(()=>propertyPayload({...fixture,lat:'999'}),/latitude/);assert.throws(()=>propertyPayload({...fixture,lng:''}),/longitude/);});
+test('search uses zero-based gateway paging and omits blanks',()=>{const result=searchParams({city:' Vijayawada ',bhk:'2',locality:'',minPrice:'',maxPrice:'6000000'},1);assert.deepEqual(result,{page:1,size:12,sort:'price,asc',city:'Vijayawada',bhk:'2',maxPrice:'6000000'});});
+test('search rejects reversed budget and fractional bedrooms',()=>{assert.throws(()=>searchParams({minPrice:'10',maxPrice:'5'}),/Minimum/);assert.throws(()=>searchParams({bhk:'1.5'}),/BHK/);});
+test('site visits require a future local date-time and seconds',()=>{assert.throws(()=>visitTime('2020-01-01T12:00'),/future/);assert.throws(()=>visitTime('2035-04-06T11:15',0),/minutes/);assert.equal(visitTime('2035-04-06T11:00',0),'2035-04-06T11:00:00');});
+test('images only use the public property image API path',()=>{assert.equal(imagePath('/api/properties/1/images/photo.png'),'/api/properties/1/images/photo.png');assert.equal(imagePath('https://outside.example/image.png'),null);assert.equal(imagePath('/api/properties/1/images/../secrets'),null);assert.match(money(5000000),/50,00,000/);});

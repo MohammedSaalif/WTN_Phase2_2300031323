@@ -1,0 +1,4 @@
+PASS: public search screen rendered; invalid budget rejected.
+PASS: real registration form, valid role choices, mismatched password rejected.
+PASS: unauthenticated agent and admin routes redirect to login.
+PASS: no uncaught JavaScript exceptions in verified browser paths. Live DB/API acceptance not verified.

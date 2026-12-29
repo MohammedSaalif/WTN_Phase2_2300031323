@@ -1,0 +1,14 @@
+
+> wtn-estate-frontend@1.0.0 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 91 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:   0.29 kB
+dist/assets/index-M3cmNbZR.css   25.89 kB │ gzip:   9.43 kB
+dist/assets/index-CmkdgOhN.js   500.38 kB │ gzip: 156.18 kB
+
+✓ built in 1m 9s
