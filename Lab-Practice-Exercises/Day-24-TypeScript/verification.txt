@@ -1,0 +1,12 @@
+[Internal absolute workspace paths replaced with repository-relative prefixes.]
+Compiler version:
+Version 6.0.3
+Build day24:
+Run day24:
+TypeScript Lab Active: true
+101 | Nikhil Rao <nikhil@example.edu> | CSE | 86.5 | Pass
+102 | Jaya Menon <jaya@example.edu> | ECE | 72 | Pass
+103 | Irfan Khan <irfan@example.edu> | IT | 35 | Fail
+Total marks: 193.50
+Average marks: 64.50
+Passed students: 2
