@@ -1,0 +1,6 @@
+[Internal absolute workspace paths replaced with repository-relative prefixes.]
+MySQL 8.4.10 offline initialization with --init-file; schema and seed SQL executed and SELECT INTO OUTFILE emitted:
+1	Nikhil Rao	CSE	nikhil.rao@example.test	89
+2	Farah Mirza	ECE	farah.mirza@example.test	76
+3	Aditi Sharma	CSE	aditi.sharma@example.test	93
+Networked MySQL startup blocked by sandbox UNIX socket permission; no REST/UI persistence claim.

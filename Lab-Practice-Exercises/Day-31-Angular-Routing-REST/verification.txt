@@ -1,0 +1,135 @@
+[Internal absolute workspace paths replaced with repository-relative prefixes.]
+Angular build for Day 31
+Node v24.24.0
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> day31-angular-routing-rest@1.0.0 build
+> ng build --progress=false
+
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main.js             | main          | 295.63 kB |                77.48 kB
+polyfills.js        | polyfills     |  36.59 kB |                11.88 kB
+styles.css          | styles        | 883 bytes |               883 bytes
+
+                    | Initial total | 333.10 kB |                90.25 kB
+
+Application bundle generation complete. [38.511 seconds] - 2026-12-29T07:13:57.670Z
+
+Output location: <repo>/Lab-Practice-Exercises/Day-31-Angular-Routing-REST/dist
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Build exit: 0
+
+Playwright local app test: FAIL
+locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for getByText('Unable to load students. Start the backend and MySQL.') to be visible
+
+
+
+Rebuild after enabling asynchronous change detection (Angular zone provider):
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> day31-angular-routing-rest@1.0.0 build
+> ng build --progress=false
+
+
+Playwright local app test: FAIL
+locator.waitFor: Timeout 45000ms exceeded.
+Call log:
+  - waiting for getByText('Unable to load students. Start the backend and MySQL.') to be visible
+
+
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main.js             | main          | 297.90 kB |                77.86 kB
+polyfills.js        | polyfills     |  36.59 kB |                11.88 kB
+styles.css          | styles        | 883 bytes |               883 bytes
+
+                    | Initial total | 335.37 kB |                90.62 kB
+
+Application bundle generation complete. [146.241 seconds] - 2026-12-29T07:18:29.920Z
+
+Output location: <repo>/Lab-Practice-Exercises/Day-31-Angular-Routing-REST/dist
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Corrected build exit: 0
+
+Playwright local app test: FAIL
+locator.waitFor: Timeout 60000ms exceeded.
+Call log:
+  - waiting for getByText('Unable to load students. Start the backend and MySQL.') to be visible
+
+
+
+Final build after adding explicit 8-second API timeout:
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> day31-angular-routing-rest@1.0.0 build
+> ng build --progress=false
+
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main.js             | main          | 300.64 kB |                78.73 kB
+polyfills.js        | polyfills     |  36.59 kB |                11.88 kB
+styles.css          | styles        | 883 bytes |               883 bytes
+
+                    | Initial total | 338.12 kB |                91.50 kB
+
+Application bundle generation complete. [24.400 seconds] - 2026-12-29T07:21:42.590Z
+
+Output location: <repo>/Lab-Practice-Exercises/Day-31-Angular-Routing-REST/dist
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Final build exit: 0
+
+Playwright local app test: FAIL
+locator.waitFor: Timeout 60000ms exceeded.
+Call log:
+  - waiting for getByText('Unable to load students. Start the backend and MySQL.') to be visible
+
+
+
+Rebuild after explicitly marking asynchronous UI changes for check:
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> day31-angular-routing-rest@1.0.0 build
+> ng build --progress=false
+
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main.js             | main          | 300.82 kB |                78.77 kB
+polyfills.js        | polyfills     |  36.59 kB |                11.88 kB
+styles.css          | styles        | 883 bytes |               883 bytes
+
+                    | Initial total | 338.29 kB |                91.54 kB
+
+Application bundle generation complete. [18.615 seconds] - 2026-12-29T07:26:26.771Z
+
+Output location: <repo>/Lab-Practice-Exercises/Day-31-Angular-Routing-REST/dist
+
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Change detection build exit: 0
+
+Playwright real Chromium local app test: PASS
+RouterLink and dynamic ID navigation, invalid registration disable verified; real API absent, error path verified; MySQL CRUD pending.
+
+Actual browser network observations during final passing run:
+Actual browser requested GET /api/students
+Backend connection failed: ECONNREFUSED
+Actual browser requested GET /api/students/1
+Backend connection failed: ECONNREFUSED
+No successful API responses fabricated; backend is unavailable because networked MySQL cannot start.
