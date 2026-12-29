@@ -1,0 +1,11 @@
+# Testing and evidence
+Use `mvn clean package` with Java 21 to compile all modules and run JUnit/Mockito/MockMvc tests. The tests do not use H2 or substitute a database. On 29 December 2026 the two Maven reactor builds completed successfully and 14 backend tests passed without failures/errors/skips; see evidence.md. The unit tests check register role rejection, password hashing via mock encoder, auth invalid credentials, signed-token response contract, invalid JSON fields via MockMvc, foreign-agent ownership, duplicate visits, customer forbidden confirmation circuit-breaker transitions when a mocked Feign dependency fails, actual JWT signing/decoding, JSON property projection and notification deduplication using mocked repositories. The latter are unit tests of consumer logic, not proof of live Kafka delivery.
+
+Real integration with MySQL, Kafka, Eureka and gateway:
+1. Start MySQL/Kafka with `docker compose up -d`, then start the built services with `./scripts/start-local.sh`.
+2. Ensure Eureka shows seven business services and gateway registering. Wait until GET /api/search returns 200.
+3. Run `python3 scripts/smoke.py` with ADMIN_EMAIL and ADMIN_PASSWORD exported. This registers fresh customer/agent identities, checks search projection and real upload, checks role/ownership, books and confirms one visit, verifies duplicate slot rejection and Kafka notification, tests admin lists, and closes/deletes a property.
+4. Import `postman/collection.json`, set admin variables privately, run requests in order and wait for Kafka updates before the search/notification requests. Save actual Postman screenshots after each required endpoint; no generated evidence.
+5. In the browser, start frontend and execute the acceptance walkthrough. Capture real UI screenshots and record an actual demo video if needed.
+
+Circuit recovery demo: while gateway and all services run, make two enquiries/visit requests with customer credentials after stopping PropertyService. Each must return 503; request /api/enquiries/circuit as AGENT should be OPEN. Wait 15s; automatic transition to HALF_OPEN is enabled. Restart PropertyService and await Eureka availability, make two valid requests, then observe CLOSED. Do not report circuit state until real output confirms it.

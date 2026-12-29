@@ -1,0 +1,10 @@
+real_auth	accounts
+real_enquiry	enquiries
+real_notifications	notifications
+real_properties	deal_records
+real_properties	properties
+real_properties	property_images
+real_search	search_images
+real_search	search_listings
+real_users	profiles
+real_visit	visits

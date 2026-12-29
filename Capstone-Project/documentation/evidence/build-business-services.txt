@@ -1,0 +1,17 @@
+[INFO] Reactor Summary for real-estate-capstone 1.0.0-SNAPSHOT:
+[INFO] 
+[INFO] real-estate-capstone ............................... SUCCESS [  0.004 s]
+[INFO] common ............................................. SUCCESS [ 11.024 s]
+[INFO] auth-service ....................................... SUCCESS [02:28 min]
+[INFO] user-service ....................................... SUCCESS [ 18.981 s]
+[INFO] property-service ................................... SUCCESS [01:34 min]
+[INFO] search-service ..................................... SUCCESS [ 37.095 s]
+[INFO] enquiry-service .................................... SUCCESS [04:03 min]
+[INFO] visit-service ...................................... SUCCESS [ 25.108 s]
+[INFO] notification-service ............................... SUCCESS [ 49.173 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10:31 min
+[INFO] Finished at: 2026-12-29T12:51:17+05:30
+[INFO] ------------------------------------------------------------------------

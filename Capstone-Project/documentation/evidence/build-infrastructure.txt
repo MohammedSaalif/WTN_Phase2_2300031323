@@ -1,0 +1,10 @@
+[INFO] Reactor Summary for real-estate-capstone 1.0.0-SNAPSHOT:
+[INFO] 
+[INFO] real-estate-capstone ............................... SUCCESS [  0.022 s]
+[INFO] common ............................................. SUCCESS [02:52 min]
+[INFO] eureka-server ...................................... SUCCESS [03:31 min]
+[INFO] api-gateway ........................................ SUCCESS [01:03 min]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  08:15 min
