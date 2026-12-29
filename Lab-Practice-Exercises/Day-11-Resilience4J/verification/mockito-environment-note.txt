@@ -1,0 +1,1 @@
+Initial Day11 Mockito test failed because managed sandbox denied JVM self-attachment (Could not initialize inline Byte Buddy mock maker). Configured Mockito-supported subclass mock maker for interfaces/non-final classes, without modifying application code or bypassing sandbox. Re-run outcome is in build.txt.
