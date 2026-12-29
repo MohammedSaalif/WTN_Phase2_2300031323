@@ -15,3 +15,6 @@ uploads/
 .vscode/
 *.class
 .DS_Store
+
+# Ignore dependency directory symlinks as well as real directories
+node_modules
