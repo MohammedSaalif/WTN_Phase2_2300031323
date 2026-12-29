@@ -1,0 +1,15 @@
+[Cloud workspace path prefixes redacted and ANSI colors removed where applicable; execution results otherwise unchanged.]
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-22@1.0.0 test
+> vitest run --maxWorkers=1
+
+
+ RUN  v5.1.2 <project>/Lab-Practice-Exercises/Day-22-React-Backend-Integration
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  12:33:20
+   Duration  44.44s (tests 43%, environment 43%, transform 7%, import 7%)
+

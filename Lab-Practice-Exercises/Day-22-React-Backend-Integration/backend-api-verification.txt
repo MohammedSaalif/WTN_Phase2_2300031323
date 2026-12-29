@@ -1,0 +1,99 @@
+newman
+
+Day 22 Spring Student API
+
+Iteration 1/2
+
+→ Get All Students
+  GET http://localhost:8022/students [200 OK, 610B, 435ms]
+  ✓  HTTP 200
+  ✓  Student list is an array
+
+→ Create Student
+  POST http://localhost:8022/students [201 Created, 285B, 1181ms]
+  ✓  HTTP 201
+  ✓  Server assigned student ID
+  ✓  Created fields match request
+
+→ Get Created Student
+  GET http://localhost:8022/students/5 [200 OK, 280B, 1826ms]
+  ✓  HTTP 200
+  ✓  Retrieved created student
+
+→ Update Student
+  PUT http://localhost:8022/students/5 [200 OK, 272B, 851ms]
+  ✓  HTTP 200
+  ✓  Updated fields and preserved student ID
+
+→ Get Updated Student
+  GET http://localhost:8022/students/5 [200 OK, 272B, 488ms]
+  ✓  HTTP 200
+  ✓  Update persists
+
+→ Delete Student
+  DELETE http://localhost:8022/students/5 [200 OK, 220B, 899ms]
+  ✓  HTTP 200
+  ✓  Correct student deleted
+
+→ Get Deleted Student (404)
+  GET http://localhost:8022/students/5 [404 Not Found, 291B, 741ms]
+  ✓  HTTP 404
+  ✓  Deleted student is not found
+
+Iteration 2/2
+
+→ Get All Students
+  GET http://localhost:8022/students [200 OK, 610B, 123ms]
+  ✓  HTTP 200
+  ✓  Student list is an array
+
+→ Create Student
+  POST http://localhost:8022/students [201 Created, 285B, 503ms]
+  ✓  HTTP 201
+  ✓  Server assigned student ID
+  ✓  Created fields match request
+
+→ Get Created Student
+  GET http://localhost:8022/students/6 [200 OK, 280B, 133ms]
+  ✓  HTTP 200
+  ✓  Retrieved created student
+
+→ Update Student
+  PUT http://localhost:8022/students/6 [200 OK, 272B, 211ms]
+  ✓  HTTP 200
+  ✓  Updated fields and preserved student ID
+
+→ Get Updated Student
+  GET http://localhost:8022/students/6 [200 OK, 272B, 249ms]
+  ✓  HTTP 200
+  ✓  Update persists
+
+→ Delete Student
+  DELETE http://localhost:8022/students/6 [200 OK, 220B, 565ms]
+  ✓  HTTP 200
+  ✓  Correct student deleted
+
+→ Get Deleted Student (404)
+  GET http://localhost:8022/students/6 [404 Not Found, 291B, 191ms]
+  ✓  HTTP 404
+  ✓  Deleted student is not found
+
+┌─────────────────────────┬─────────────────────┬─────────────────────┐
+│                         │            executed │              failed │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│              iterations │                   2 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│                requests │                  14 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│            test-scripts │                  14 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│      prerequest-scripts │                  12 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│              assertions │                  30 │                   0 │
+├─────────────────────────┴─────────────────────┴─────────────────────┤
+│ total run duration: 21.5s                                           │
+├─────────────────────────────────────────────────────────────────────┤
+│ total data received: 2.14kB (approx)                                │
+├─────────────────────────────────────────────────────────────────────┤
+│ average response time: 599ms [min: 123ms, max: 1826ms, s.d.: 459ms] │
+└─────────────────────────────────────────────────────────────────────┘

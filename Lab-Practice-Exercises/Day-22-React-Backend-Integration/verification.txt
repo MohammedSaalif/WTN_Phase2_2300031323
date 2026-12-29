@@ -1,0 +1,66 @@
+[Cloud workspace path prefixes redacted and ANSI colors removed where applicable; execution results otherwise unchanged.]
+=== Day 22 real build/test on 2026-12-29 07:11:13 UTC ===
+v24.24.0
+11.21.3
+npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-22@1.0.0 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 16 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.37 kB │ gzip:  0.27 kB
+dist/assets/index-CQQh04CO.css    1.21 kB │ gzip:  0.62 kB
+dist/assets/index-BDuw79DB.js   222.81 kB │ gzip: 69.99 kB
+
+✓ built in 2.35s
+npm test (Vitest/jsdom component and behavior tests; not browser screenshots)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-22@1.0.0 test
+> vitest run --maxWorkers=1
+
+
+ RUN  v5.1.2 <project>/Lab-Practice-Exercises/Day-22-React-Backend-Integration
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  12:41:59
+   Duration  38.25s (environment 76%, import 13%, transform 8%, worker 1%, tests 1%)
+
+npm run dev and retrieve actual Vite HTML and JSX
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-22@1.0.0 dev
+> vite --port 5122 --strictPort --host 127.0.0.1
+
+12:42:56 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v8.4.6  ready in 634 ms
+
+  ➜  Local:   http://127.0.0.1:5122/
+GET /: 330 bytes HTTP 200
+GET /src/App.jsx: 26664 bytes HTTP 200
+PASS: source compiled, component tests passed, Vite real server rendered module response.
+
+Final source build after Chromium finding: Explicit accessible department selector label
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-22@1.0.0 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 16 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.37 kB │ gzip:  0.27 kB
+dist/assets/index-CQQh04CO.css    1.21 kB │ gzip:  0.62 kB
+dist/assets/index-KMnW8JPh.js   222.84 kB │ gzip: 70.00 kB
+
+✓ built in 2.72s

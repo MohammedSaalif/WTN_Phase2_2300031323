@@ -1,0 +1,2 @@
+Actual browser CRUD workflow with real Vite proxy/Spring API: registration, search, update 91, delete; backend confirms record removed.
+HTTP 200; no browser page or console errors. Actual Chromium screenshot(s) saved in screenshots/.
