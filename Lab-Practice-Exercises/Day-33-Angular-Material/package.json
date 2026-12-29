@@ -1,0 +1,29 @@
+{
+  "name": "day33-angular-material",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "ng serve --host 127.0.0.1 --proxy-config proxy.conf.json",
+    "build": "ng build"
+  },
+  "dependencies": {
+    "@angular/core": "22.3.4",
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/router": "22.3.4",
+    "rxjs": "7.8.2",
+    "tslib": "2.9.1",
+    "zone.js": "0.16.4",
+    "@angular/material": "22.3.5",
+    "@angular/cdk": "22.3.5",
+    "@angular/animations": "22.3.4"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
+    "typescript": "6.0.3"
+  }
+}
