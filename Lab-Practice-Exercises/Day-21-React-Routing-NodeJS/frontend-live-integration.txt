@@ -1,0 +1,15 @@
+[Cloud workspace path prefixes redacted and ANSI colors removed where applicable; execution results otherwise unchanged.]
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-21@1.0.0 test
+> vitest run --maxWorkers=1
+
+
+ RUN  v5.1.2 <project>/Lab-Practice-Exercises/Day-21-React-Routing-NodeJS
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  12:29:50
+   Duration  30.01s (environment 65%, transform 16%, tests 14%, import 6%)
+

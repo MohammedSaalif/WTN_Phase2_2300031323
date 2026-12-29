@@ -1,0 +1,2 @@
+Nested/dynamic routes and live Vite-proxied Node REST responses rendered in Chromium.
+HTTP 200; no browser page or console errors. Actual Chromium screenshot(s) saved in screenshots/.
