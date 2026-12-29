@@ -1,0 +1,2 @@
+React Router route guard, login redirect, and logout confirmed.
+HTTP 200; no browser page or console errors. Actual Chromium screenshot(s) saved in screenshots/.

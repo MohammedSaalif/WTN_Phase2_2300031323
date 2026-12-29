@@ -1,0 +1,70 @@
+[Cloud workspace path prefixes redacted and ANSI colors removed where applicable; execution results otherwise unchanged.]
+=== Day 20 real build/test on 2026-12-29 07:08:37 UTC ===
+v24.24.0
+11.21.3
+npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-20@1.0.0 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 24 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.36 kB │ gzip:  0.27 kB
+dist/assets/index-CQQh04CO.css    1.21 kB │ gzip:  0.62 kB
+dist/assets/index-BuBc7V_Y.js   259.72 kB │ gzip: 82.52 kB
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../Day-14-React-Setup/node_modules/react-router/dist/development/index.mjs" may not be preserved when bundling.
+    ╭─[ ../Day-14-React-Setup/node_modules/react-router/dist/development/index.mjs:11:1 ]
+    │
+ 11 │ "use client";
+    │ ──────┬──────  
+    │       ╰──────── module level directive may not be preserved
+    │ 
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../Day-14-React-Setup/node_modules/react-router/dist/development/dom-export.mjs" may not be preserved when bundling.
+    ╭─[ ../Day-14-React-Setup/node_modules/react-router/dist/development/dom-export.mjs:11:1 ]
+    │
+ 11 │ "use client";
+    │ ──────┬──────  
+    │       ╰──────── module level directive may not be preserved
+    │ 
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+✓ built in 10.93s
+npm test (Vitest/jsdom component and behavior tests; not browser screenshots)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-20@1.0.0 test
+> vitest run --maxWorkers=1
+
+
+ RUN  v5.1.2 <project>/Lab-Practice-Exercises/Day-20-React-Context-Router
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:39:29
+   Duration  40.39s (tests 32%, import 26%, environment 21%, transform 17%, worker 4%)
+
+npm run dev and retrieve actual Vite HTML and JSX
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-20@1.0.0 dev
+> vite --port 5120 --strictPort --host 127.0.0.1
+
+12:40:26 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v8.4.6  ready in 8624 ms
+
+  ➜  Local:   http://127.0.0.1:5120/
+12:40:27 PM [vite] (client) [optimizer] scanning dependencies...
+GET /: 323 bytes HTTP 200
+GET /src/App.jsx: 19346 bytes HTTP 200
+PASS: source compiled, component tests passed, Vite real server rendered module response.
