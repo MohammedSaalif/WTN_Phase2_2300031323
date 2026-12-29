@@ -18,38 +18,38 @@
 
 | Lab (click its README) | Implementation | Local ports / DB | Execution evidence |
 |---|---|---|---|
-| [Day-01-Spring-REST ](Lab-Practice-Exercises/Day-01-Spring-REST/README.md) | Student CRUD with in-memory repository, REST controller, generated IDs and 404 handling. | 8080 (no DB) | Postman UI 7 requests / 15 assertions passed; earlier Newman 14/30. |
-| [Day-02-Spring-Data-JPA ](Lab-Practice-Exercises/Day-02-Spring-Data-JPA/README.md) | Spring Data JPA, MySQL CRUD, derived department/name/marks queries. | 8080; studentdb | Postman UI 10 requests / 18 assertions passed. |
-| [Day-03-JPA-Advanced ](Lab-Practice-Exercises/Day-03-JPA-Advanced/README.md) | Pagination, sorting, JPA relationships and custom JPQL. | 8080; studentdb_advanced | Postman UI 12 requests / 21 assertions passed. |
-| [Day-04-Exception-Handling ](Lab-Practice-Exercises/Day-04-Exception-Handling/README.md) | Global exception handling, field validation, missing ID, duplicate email and invalid marks. | 8080; studentdb_validation | Postman UI 12 requests / 22 assertions passed; expected HTTP 400, 409, 404. |
-| [Day-05-Spring-Testing ](Lab-Practice-Exercises/Day-05-Spring-Testing/README.md) | JUnit, Mockito and actual MySQL MockMvc integration tests. | 8080; studentdb_testing | 10 Maven tests passed (4 integration + 6 unit); live Newman 12 requests / 22 assertions passed. |
-| [Day-06-OpenAPI ](Lab-Practice-Exercises/Day-06-OpenAPI/README.md) | Springdoc OpenAPI annotations, API specification and Swagger UI. | 8080; studentdb_docs | Live Newman 13 requests / 24 assertions passed; OpenAPI JSON and Swagger screenshot reported. |
-| [Day-07-Intro-Microservices ](Lab-Practice-Exercises/Day-07-Intro-Microservices/README.md) | Student, Course, Marks, Department monolith and architecture comparison. | 8080 (in-memory) | 8 actual Newman requests / 8 assertions passed; invalid references rejected. |
-| [Day-08-Monolith-to-Microservices ](Lab-Practice-Exercises/Day-08-Monolith-to-Microservices/README.md) | Split Student, Course and Marks into independent services and schemas. | 8081–8083 | Live Newman 18 requests / 21 assertions passed. |
-| [Day-09-Spring-Cloud-Eureka-Feign ](Lab-Practice-Exercises/Day-09-Spring-Cloud-Eureka-Feign/README.md) | Eureka registration and Feign service-to-service calls. | 8761, 8081–8083 | Live Newman 20 requests / 23 assertions passed; Eureka screenshot reported. |
-| [Day-10-API-Gateway ](Lab-Practice-Exercises/Day-10-API-Gateway/README.md) | Gateway routes /api/students, /api/courses and /api/marks to discovery names. | 8761, 8080–8083 | Live Newman 23 requests / 26 assertions passed. |
-| [Day-11-Resilience4J ](Lab-Practice-Exercises/Day-11-Resilience4J/README.md) | Resilience4J fallback and circuit breaker state transitions. | 8761, 8080–8083 | Live Newman 24 requests / 27 assertions passed; CLOSED → OPEN → HALF_OPEN → CLOSED captured. |
-| [Day-12-Kafka ](Lab-Practice-Exercises/Day-12-Kafka/README.md) | Kafka student-events producer, consumer and durable Marks workflow. | 8761, 8080–8083, 9092 | Build, 3 unit tests, Kafka 4.4 broker verified; live Newman 25 requests / 28 assertions passed (`verification/newman-run.txt`). |
-| [Day-13-GenAI-Backend-Mini-Project ](Lab-Practice-Exercises/Day-13-GenAI-Backend-Mini-Project/README.md) | Integrated student backend mini-project with gateway, Feign, resilience, Kafka and Swagger; AI assistance disclosure. | 8761, 8080–8083, 9092 | Build, 10 unit tests passed; live Newman 25 requests / 28 assertions passed (`verification/newman-run.txt`) and Swagger UI screenshot (`verification/swagger-student.png`). |
-| [Day-14-React-Setup ](Lab-Practice-Exercises/Day-14-React-Setup/README.md) | React/Vite setup and JSX fundamentals. | 5114 | Production build and genuine browser/HTTP check passed. |
-| [Day-15-React-Components ](Lab-Practice-Exercises/Day-15-React-Components/README.md) | Reusable React components and composition. | 5115 | Production build and component/browser checks passed. |
-| [Day-16-React-Props-State ](Lab-Practice-Exercises/Day-16-React-Props-State/README.md) | Props, useState, counter, marks calculator and student search. | 5116 | Production build and component/browser checks passed. |
-| [Day-17-React-Events-Refs-Lifecycle ](Lab-Practice-Exercises/Day-17-React-Events-Refs-Lifecycle/README.md) | Events, refs and lifecycle/hooks. | 5117 | Production build and real browser/component checks passed. |
-| [Day-18-React-Forms ](Lab-Practice-Exercises/Day-18-React-Forms/README.md) | Controlled forms and validation. | 5118 | Production build, validation and browser checks passed. |
-| [Day-19-React-HOC-RenderProps ](Lab-Practice-Exercises/Day-19-React-HOC-RenderProps/README.md) | Higher-order components and render props. | 5119 | Production build, component checks and real Chromium passed. |
-| [Day-20-React-Context-Router ](Lab-Practice-Exercises/Day-20-React-Context-Router/README.md) | Context and React Router. | 5120 | Production build and component/browser checks passed. |
-| [Day-21-React-Routing-NodeJS ](Lab-Practice-Exercises/Day-21-React-Routing-NodeJS/README.md) | React routing, dynamic IDs and real Node REST API. | 5121; Node API 3021 | Live browser and Node integration; Newman 3 assertions passed. |
-| [Day-22-React-Backend-Integration ](Lab-Practice-Exercises/Day-22-React-Backend-Integration/README.md) | React UI connected to a real Spring REST API for CRUD. | 5122; Spring API 8022 | Maven/JUnit and Vite build; Newman 14 requests / 30 assertions; actual browser CRUD screenshots. |
-| [Day-24-TypeScript ](Lab-Practice-Exercises/Day-24-TypeScript/README.md) | TypeScript types, interfaces and student calculation. | CLI | Compiled and executed; total 193.50, average 64.50, 2 passed. |
-| [Day-25-Angular-CLI ](Lab-Practice-Exercises/Day-25-Angular-CLI/README.md) | Angular CLI, project structure and component basics. | 4200 | Production build and genuine browser screenshot passed. |
-| [Day-26-Angular-Data-Binding ](Lab-Practice-Exercises/Day-26-Angular-Data-Binding/README.md) | Interpolation, property/event/two-way binding. | 4200 | Production build and actual name/marks interactions passed. |
-| [Day-27-Angular-Directives-Pipes ](Lab-Practice-Exercises/Day-27-Angular-Directives-Pipes/README.md) | Directives and pipes, filtering and formatting. | 4200 | Production build and actual filters/pipes browser checks passed. |
-| [Day-28-Angular-Component-Communication ](Lab-Practice-Exercises/Day-28-Angular-Component-Communication/README.md) | Parent/child component communication. | 4200 | Production build and real communication browser check passed. |
-| [Day-29-Angular-Lifecycle ](Lab-Practice-Exercises/Day-29-Angular-Lifecycle/README.md) | Lifecycle hooks and state transitions. | 4200 | Production build and real lifecycle browser check passed. |
-| [Day-30-Angular-Services-DI ](Lab-Practice-Exercises/Day-30-Angular-Services-DI/README.md) | Services, dependency injection and CRUD logic. | 4200 | Production build and real browser interaction passed. |
-| [Day-31-Angular-Routing-REST ](Lab-Practice-Exercises/Day-31-Angular-Routing-REST/README.md) | Angular Router, dynamic IDs, HttpClient and Spring/MySQL API. | 4200; API 8080; studentdb_day31 | Build + frontend routing checks + offline SQL; live Newman 10 requests / 18 assertions passed (`evidence/newman-run.txt`). |
-| [Day-32-Angular-Forms ](Lab-Practice-Exercises/Day-32-Angular-Forms/README.md) | Template-driven/reactive forms and real student registration API. | 4200; API 8080; studentdb_day32 | Build + form validation + offline SQL; live Newman 10 requests / 18 assertions passed (`evidence/newman-run.txt`). |
-| [Day-33-Angular-Material ](Lab-Practice-Exercises/Day-33-Angular-Material/README.md) | Angular Material dashboard, dialogs and database-backed CRUD. | 4200; API 8080; studentdb_day33 | Build + Material UI checks + offline SQL; live Newman 10 requests / 18 assertions passed (`evidence/newman-run.txt`). |
+| [Day-01-Spring-REST ](Lab_Practice_Exercises/Day-01-Spring-REST/README.md) | Student CRUD with in-memory repository, REST controller, generated IDs and 404 handling. | 8080 (no DB) | Postman UI 7 requests / 15 assertions passed; earlier Newman 14/30. |
+| [Day-02-Spring-Data-JPA ](Lab_Practice_Exercises/Day-02-Spring-Data-JPA/README.md) | Spring Data JPA, MySQL CRUD, derived department/name/marks queries. | 8080; studentdb | Postman UI 10 requests / 18 assertions passed. |
+| [Day-03-JPA-Advanced ](Lab_Practice_Exercises/Day-03-JPA-Advanced/README.md) | Pagination, sorting, JPA relationships and custom JPQL. | 8080; studentdb_advanced | Postman UI 12 requests / 21 assertions passed. |
+| [Day-04-Exception-Handling ](Lab_Practice_Exercises/Day-04-Exception-Handling/README.md) | Global exception handling, field validation, missing ID, duplicate email and invalid marks. | 8080; studentdb_validation | Postman UI 12 requests / 22 assertions passed; expected HTTP 400, 409, 404. |
+| [Day-05-Spring-Testing ](Lab_Practice_Exercises/Day-05-Spring-Testing/README.md) | JUnit, Mockito and actual MySQL MockMvc integration tests. | 8080; studentdb_testing | 10 Maven tests passed (4 integration + 6 unit); live Newman 12 requests / 22 assertions passed. |
+| [Day-06-OpenAPI ](Lab_Practice_Exercises/Day-06-OpenAPI/README.md) | Springdoc OpenAPI annotations, API specification and Swagger UI. | 8080; studentdb_docs | Live Newman 13 requests / 24 assertions passed; OpenAPI JSON and Swagger screenshot reported. |
+| [Day-07-Intro-Microservices ](Lab_Practice_Exercises/Day-07-Intro-Microservices/README.md) | Student, Course, Marks, Department monolith and architecture comparison. | 8080 (in-memory) | 8 actual Newman requests / 8 assertions passed; invalid references rejected. |
+| [Day-08-Monolith-to-Microservices ](Lab_Practice_Exercises/Day-08-Monolith-to-Microservices/README.md) | Split Student, Course and Marks into independent services and schemas. | 8081–8083 | Live Newman 18 requests / 21 assertions passed. |
+| [Day-09-Spring-Cloud-Eureka-Feign ](Lab_Practice_Exercises/Day-09-Spring-Cloud-Eureka-Feign/README.md) | Eureka registration and Feign service-to-service calls. | 8761, 8081–8083 | Live Newman 20 requests / 23 assertions passed; Eureka screenshot reported. |
+| [Day-10-API-Gateway ](Lab_Practice_Exercises/Day-10-API-Gateway/README.md) | Gateway routes /api/students, /api/courses and /api/marks to discovery names. | 8761, 8080–8083 | Live Newman 23 requests / 26 assertions passed. |
+| [Day-11-Resilience4J ](Lab_Practice_Exercises/Day-11-Resilience4J/README.md) | Resilience4J fallback and circuit breaker state transitions. | 8761, 8080–8083 | Live Newman 24 requests / 27 assertions passed; CLOSED → OPEN → HALF_OPEN → CLOSED captured. |
+| [Day-12-Kafka ](Lab_Practice_Exercises/Day-12-Kafka/README.md) | Kafka student-events producer, consumer and durable Marks workflow. | 8761, 8080–8083, 9092 | Build, 3 unit tests, Kafka 4.4 broker verified; live Newman 25 requests / 28 assertions passed (`verification/newman-run.txt`). |
+| [Day-13-GenAI-Backend-Mini-Project ](Lab_Practice_Exercises/Day-13-GenAI-Backend-Mini-Project/README.md) | Integrated student backend mini-project with gateway, Feign, resilience, Kafka and Swagger; AI assistance disclosure. | 8761, 8080–8083, 9092 | Build, 10 unit tests passed; live Newman 25 requests / 28 assertions passed (`verification/newman-run.txt`) and Swagger UI screenshot (`verification/swagger-student.png`). |
+| [Day-14-React-Setup ](Lab_Practice_Exercises/Day-14-React-Setup/README.md) | React/Vite setup and JSX fundamentals. | 5114 | Production build and genuine browser/HTTP check passed. |
+| [Day-15-React-Components ](Lab_Practice_Exercises/Day-15-React-Components/README.md) | Reusable React components and composition. | 5115 | Production build and component/browser checks passed. |
+| [Day-16-React-Props-State ](Lab_Practice_Exercises/Day-16-React-Props-State/README.md) | Props, useState, counter, marks calculator and student search. | 5116 | Production build and component/browser checks passed. |
+| [Day-17-React-Events-Refs-Lifecycle ](Lab_Practice_Exercises/Day-17-React-Events-Refs-Lifecycle/README.md) | Events, refs and lifecycle/hooks. | 5117 | Production build and real browser/component checks passed. |
+| [Day-18-React-Forms ](Lab_Practice_Exercises/Day-18-React-Forms/README.md) | Controlled forms and validation. | 5118 | Production build, validation and browser checks passed. |
+| [Day-19-React-HOC-RenderProps ](Lab_Practice_Exercises/Day-19-React-HOC-RenderProps/README.md) | Higher-order components and render props. | 5119 | Production build, component checks and real Chromium passed. |
+| [Day-20-React-Context-Router ](Lab_Practice_Exercises/Day-20-React-Context-Router/README.md) | Context and React Router. | 5120 | Production build and component/browser checks passed. |
+| [Day-21-React-Routing-NodeJS ](Lab_Practice_Exercises/Day-21-React-Routing-NodeJS/README.md) | React routing, dynamic IDs and real Node REST API. | 5121; Node API 3021 | Live browser and Node integration; Newman 3 assertions passed. |
+| [Day-22-React-Backend-Integration ](Lab_Practice_Exercises/Day-22-React-Backend-Integration/README.md) | React UI connected to a real Spring REST API for CRUD. | 5122; Spring API 8022 | Maven/JUnit and Vite build; Newman 14 requests / 30 assertions; actual browser CRUD screenshots. |
+| [Day-24-TypeScript ](Lab_Practice_Exercises/Day-24-TypeScript/README.md) | TypeScript types, interfaces and student calculation. | CLI | Compiled and executed; total 193.50, average 64.50, 2 passed. |
+| [Day-25-Angular-CLI ](Lab_Practice_Exercises/Day-25-Angular-CLI/README.md) | Angular CLI, project structure and component basics. | 4200 | Production build and genuine browser screenshot passed. |
+| [Day-26-Angular-Data-Binding ](Lab_Practice_Exercises/Day-26-Angular-Data-Binding/README.md) | Interpolation, property/event/two-way binding. | 4200 | Production build and actual name/marks interactions passed. |
+| [Day-27-Angular-Directives-Pipes ](Lab_Practice_Exercises/Day-27-Angular-Directives-Pipes/README.md) | Directives and pipes, filtering and formatting. | 4200 | Production build and actual filters/pipes browser checks passed. |
+| [Day-28-Angular-Component-Communication ](Lab_Practice_Exercises/Day-28-Angular-Component-Communication/README.md) | Parent/child component communication. | 4200 | Production build and real communication browser check passed. |
+| [Day-29-Angular-Lifecycle ](Lab_Practice_Exercises/Day-29-Angular-Lifecycle/README.md) | Lifecycle hooks and state transitions. | 4200 | Production build and real lifecycle browser check passed. |
+| [Day-30-Angular-Services-DI ](Lab_Practice_Exercises/Day-30-Angular-Services-DI/README.md) | Services, dependency injection and CRUD logic. | 4200 | Production build and real browser interaction passed. |
+| [Day-31-Angular-Routing-REST ](Lab_Practice_Exercises/Day-31-Angular-Routing-REST/README.md) | Angular Router, dynamic IDs, HttpClient and Spring/MySQL API. | 4200; API 8080; studentdb_day31 | Build + frontend routing checks + offline SQL; live Newman 10 requests / 18 assertions passed (`evidence/newman-run.txt`). |
+| [Day-32-Angular-Forms ](Lab_Practice_Exercises/Day-32-Angular-Forms/README.md) | Template-driven/reactive forms and real student registration API. | 4200; API 8080; studentdb_day32 | Build + form validation + offline SQL; live Newman 10 requests / 18 assertions passed (`evidence/newman-run.txt`). |
+| [Day-33-Angular-Material ](Lab_Practice_Exercises/Day-33-Angular-Material/README.md) | Angular Material dashboard, dialogs and database-backed CRUD. | 4200; API 8080; studentdb_day33 | Build + Material UI checks + offline SQL; live Newman 10 requests / 18 assertions passed (`evidence/newman-run.txt`). |
 
 ## 3. How to retrieve the project later
 
@@ -92,11 +92,11 @@ On the original Mac, temporary Node tooling was installed at `~/.local/node` and
 
 ### Private environment and fresh database setup
 
-The original Mac used a private, Git-ignored **root .env** with a restricted WTN MySQL account. No .env or passwords should ever go to GitHub. Preserve credentials in a password manager or encrypted backup separate from the repo, or recreate new credentials when starting from fresh databases. The template `Capstone-Project/.env.example` lists the environment variable names.
+The original Mac used a private, Git-ignored **root .env** with a restricted WTN MySQL account. No .env or passwords should ever go to GitHub. Preserve credentials in a password manager or encrypted backup separate from the repo, or recreate new credentials when starting from fresh databases. The template `Capstone_Project/Backend/.env.example` lists the environment variable names.
 
 ```bash
 # From repo root, only if no .env already exists:
-cp -n Capstone-Project/.env.example .env
+cp -n Capstone_Project/Backend/.env.example .env
 chmod 600 .env
 # Open .env locally and fill real local DB_USERNAME, DB_PASSWORD, JWT_SECRET,
 # ADMIN_PASSWORD and DEMO_AGENT_PASSWORD. Use distinct strong passwords.
@@ -135,7 +135,7 @@ lsof -nP -iTCP:8080 -sTCP:LISTEN
 From the repo root (substitute the day folder from the index):
 ```bash
 set -a; source .env; set +a    # needed for DB-backed labs
-cd Lab-Practice-Exercises/Day-05-Spring-Testing
+cd Lab_Practice_Exercises/Day-05-Spring-Testing
 mvn clean test package
 mvn spring-boot:run
 ```
@@ -159,7 +159,7 @@ Kafka fresh install: download the official Apache Kafka distribution (https://ka
 ### Days 14–22: React
 
 ```bash
-cd Lab-Practice-Exercises/Day-14-React-Setup  # choose the day
+cd Lab_Practice_Exercises/Day-14-React-Setup  # choose the day
 npm ci     # or npm install if no lockfile
 npm test   # if that project defines the test script
 npm run build
@@ -170,7 +170,7 @@ Ports are 5114–5122 by day; check README. Day 21 starts real Node API via `npm
 ### Day 24: TypeScript
 
 ```bash
-cd Lab-Practice-Exercises/Day-24-TypeScript
+cd Lab_Practice_Exercises/Day-24-TypeScript
 npm ci
 npm run build
 npm start
@@ -208,11 +208,11 @@ Browser (React/Vite 5173) → same-origin /api proxy → API Gateway (8080) → 
 | MySQL | 3306 | Separate schemas |
 | Kafka/KRaft | 9092 | Event bus |
 
-Backend **11 Maven modules** including parent/common and 9 executable applications. Files: `Capstone-Project/README.md`, `documentation/architecture.md`, `database-design.md`, `api.md`, `events.md`, `testing.md`, `demo.md`, `genai-notes.md` and `frontend/README.md`. See the Postman collection under `postman/`.
+Backend **11 Maven modules** including parent/common and 9 executable applications. Files: `Capstone_Project/README.md`, `documentation/architecture.md`, `database-design.md`, `api.md`, `events.md`, `testing.md`, `demo.md`, `genai-notes.md` and `frontend/README.md`. See the Postman collection under `postman/`.
 
 ### Local restart: practical workflow
 
-1. Start MySQL with seven schemas from `Capstone-Project/database/schema.sql` and restricted database permissions. Start local Kafka with its existing dedicated KRaft configuration.
+1. Start MySQL with seven schemas from `Capstone_Project/Backend/database/schema.sql` and restricted database permissions. Start local Kafka with its existing dedicated KRaft configuration.
 2. Load the root .env and JDK21. Use the final start-local.sh that registers loopback in Eureka; the initial version had a 500 caused by advertising LAN IP while binding to loopback. The fixed local script defaults to 127.0.0.1 and uses root .env as a fallback.
 3. Start all nine services:
 ```bash
@@ -221,7 +221,7 @@ set -a; source .env; set +a
 export JAVA_HOME=$(/usr/libexec/java_home -v 21)
 export PATH="$JAVA_HOME/bin:$PATH"
 export EUREKA_INSTANCE_IP_ADDRESS=127.0.0.1
-cd Capstone-Project
+cd Capstone_Project/Backend
 mvn clean package
 bash scripts/start-local.sh
 ```
@@ -234,7 +234,7 @@ curl -fsS http://localhost:8080/api/search
 
 4. In a second terminal, using the compatible isolated Node tool if needed:
 ```bash
-cd ~/Projects/WTN-FullStack-Practice/Capstone-Project/frontend
+cd ~/Projects/WTN-FullStack-Practice/Capstone_Project/Frontend
 npm ci
 npm test
 npm run build
@@ -267,7 +267,7 @@ For retest, use disposable WTN demo databases, not production:
 ```bash
 cd ~/Projects/WTN-FullStack-Practice
 set -a; source .env; set +a
-cd Capstone-Project
+cd Capstone_Project/Backend
 python3 scripts/smoke.py
 ```
 Tests perform real writes and create demo accounts; after the smoke test its test listing is removed. The script may leave other demo records. Use fresh data or unique test registrations as documented. For viva, know how JWT, role checks, REST status codes, Eureka/Feign, Gateway routing, Kafka projection and idempotent notifications, SQL uniqueness constraints and React state cooperate.
@@ -310,5 +310,5 @@ Full EstateBridge is more than a static website: it needs nine Java processes, a
 
 ---
 
-Primary execution references: [root README](README.md), [verification status](VERIFICATION_STATUS.md), [verification guide](VERIFICATION_GUIDE.md), [capstone README](Capstone-Project/README.md), [frontend README](Capstone-Project/frontend/README.md). The exact per-day commands and versions in those files are authoritative. 
+Primary execution references: [root README](README.md), [verification status](VERIFICATION_STATUS.md), [verification guide](VERIFICATION_GUIDE.md), [capstone README](Capstone_Project/README.md), [frontend README](Capstone_Project/Frontend/README.md). The exact per-day commands and versions in those files are authoritative. 
 

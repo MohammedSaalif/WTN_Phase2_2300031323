@@ -2,7 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [ -f .env ]; then set -a; . ./.env; set +a
-elif [ -f ../.env ]; then set -a; . ../.env; set +a; fi
+elif [ -f ../.env ]; then set -a; . ../.env; set +a
+elif [ -f ../../.env ]; then set -a; . ../../.env; set +a; fi
 : "${DB_USERNAME:?Set DB_USERNAME}"
 : "${DB_PASSWORD:?Set DB_PASSWORD}"
 : "${JWT_SECRET:?Set JWT_SECRET to at least 32 bytes}"
