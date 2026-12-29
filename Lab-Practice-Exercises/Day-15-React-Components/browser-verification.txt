@@ -1,0 +1,2 @@
+Five real component cards rendered, including StudentDetails.
+HTTP 200; no browser page or console errors. Actual Chromium screenshot(s) saved in screenshots/.

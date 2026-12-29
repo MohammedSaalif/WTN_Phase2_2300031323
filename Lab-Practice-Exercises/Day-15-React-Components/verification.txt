@@ -1,0 +1,51 @@
+[Cloud workspace path prefixes redacted and ANSI colors removed where applicable; execution results otherwise unchanged.]
+=== Day 15 real build/test on 2026-12-29 06:59:25 UTC ===
+v24.24.0
+11.21.3
+npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-15@1.0.0 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 18 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.36 kB │ gzip:  0.26 kB
+dist/assets/index-CQQh04CO.css    1.21 kB │ gzip:  0.62 kB
+dist/assets/index-D8e5IceI.js   219.40 kB │ gzip: 68.73 kB
+
+✓ built in 989ms
+npm test (Vitest/jsdom component and behavior tests; not browser screenshots)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-15@1.0.0 test
+> vitest run --maxWorkers=1
+
+
+ RUN  v5.1.2 <project>/Lab-Practice-Exercises/Day-15-React-Components
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:29:34
+   Duration  13.86s (environment 50%, tests 22%, transform 18%, import 9%, worker 1%)
+
+npm run dev and retrieve actual Vite HTML and JSX
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-15@1.0.0 dev
+> vite --port 5115 --strictPort --host 127.0.0.1
+
+12:29:58 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v8.4.6  ready in 5296 ms
+
+  ➜  Local:   http://127.0.0.1:5115/
+12:29:59 PM [vite] (client) [optimizer] scanning dependencies...
+12:30:01 PM [vite] (client) [optimizer] bundling dependencies...
+GET /: 322 bytes HTTP 200
+GET /src/App.jsx: 2235 bytes HTTP 200
+PASS: source compiled, component tests passed, Vite real server rendered module response.
