@@ -1,0 +1,6 @@
+Command: mvn -B -o -Dtest=StudentServiceTest test (isolated cache)
+JUnit/Mockito unit tests; repository mocked, not full DB integration. Subclass mock-maker selected to avoid requiring self-attach in restricted environment.
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 166.9 s -- in com.saalif.wtn.StudentServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  04:48 min
