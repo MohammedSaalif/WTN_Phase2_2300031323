@@ -1,0 +1,10 @@
+Actual Maven JUnit/Mockito test output from Day13 build:
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.79 s -- in com.saalif.wtn.CourseServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.00 s -- in com.saalif.wtn.StudentEventConsumerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.292 s -- in com.saalif.wtn.MarkServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.13 s -- in com.saalif.wtn.StudentEventProducerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.091 s -- in com.saalif.wtn.StudentServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.46 s -- in com.saalif.wtn.CourseLookupServiceTest
+TOTAL: 10 tests, 0 failures, 0 errors, 0 skips.
+Five project JARs packaged successfully.
+These are unit tests with isolated collaborators; live DB, Swagger browser UI, Postman GUI and full application integration remain unverified.
