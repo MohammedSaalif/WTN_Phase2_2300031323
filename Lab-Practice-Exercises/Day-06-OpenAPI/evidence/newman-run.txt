@@ -1,0 +1,86 @@
+newman
+
+Day 06 - API Documentation using OpenAPI
+
+→ Get all students
+  GET http://localhost:8080/students [200 OK, 491B, 828ms]
+  ✓  Expected HTTP 200
+  ✓  List response
+
+→ Find by department
+  GET http://localhost:8080/students/department?department=CSE [200 OK, 380B, 713ms]
+  ✓  Expected HTTP 200
+  ✓  Department filter
+
+→ Find by student name
+  GET http://localhost:8080/students/name?name=Nikhil%20Rao [200 OK, 267B, 16ms]
+  ✓  Expected HTTP 200
+  ✓  Seeded name found
+
+→ Find marks greater than threshold
+  GET http://localhost:8080/students/marks?min=80 [200 OK, 380B, 28ms]
+  ✓  Expected HTTP 200
+  ✓  Marks filter
+
+→ Create student
+  POST http://localhost:8080/students [201 Created, 279B, 414ms]
+  ✓  Expected HTTP 201
+  ✓  Assigned ID
+
+→ Duplicate student rejected
+  POST http://localhost:8080/students [409 Conflict, 263B, 26ms]
+  ✓  Expected HTTP 409
+  ✓  Duplicate response
+
+→ Invalid fields rejected
+  POST http://localhost:8080/students [400 Bad Request, 316B, 68ms]
+  ✓  Expected HTTP 400
+  ✓  Validation field errors
+
+→ Get created student
+  GET http://localhost:8080/students/4 [200 OK, 274B, 44ms]
+  ✓  Expected HTTP 200
+  ✓  Correct email
+
+→ Update student
+  PUT http://localhost:8080/students/4 [200 OK, 274B, 71ms]
+  ✓  Expected HTTP 200
+  ✓  Marks updated
+
+→ Get updated student
+  GET http://localhost:8080/students/4 [200 OK, 274B, 22ms]
+  ✓  Expected HTTP 200
+  ✓  Update persisted
+
+→ Delete student
+  DELETE http://localhost:8080/students/4 [200 OK, 212B, 57ms]
+  ✓  Expected HTTP 200
+
+→ Deleted ID not found
+  GET http://localhost:8080/students/4 [404 Not Found, 226B, 19ms]
+  ✓  Expected HTTP 404
+
+→ OpenAPI Specification
+  GET http://localhost:8080/v3/api-docs [200 OK, 4.76kB, 1047ms]
+  ✓  Expected HTTP 200
+  ✓  CRUD documented
+
+┌─────────────────────────┬─────────────────────┬────────────────────┐
+│                         │            executed │             failed │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│              iterations │                   1 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│                requests │                  13 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│            test-scripts │                  13 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│      prerequest-scripts │                   1 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│              assertions │                  24 │                  0 │
+├─────────────────────────┴─────────────────────┴────────────────────┤
+│ total run duration: 3.8s                                           │
+├────────────────────────────────────────────────────────────────────┤
+│ total data received: 6.34kB (approx)                               │
+├────────────────────────────────────────────────────────────────────┤
+│ average response time: 257ms [min: 16ms, max: 1047ms, s.d.: 352ms] │
+└────────────────────────────────────────────────────────────────────┘

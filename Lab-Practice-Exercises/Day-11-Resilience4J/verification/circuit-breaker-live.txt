@@ -1,0 +1,19 @@
+=== Initial state ===
+{"state":"CLOSED"}
+=== Stopping Course Service (PID 7943) ===
+=== Call 1 with Course down ===
+{"courses":[],"message":"Course service is temporarily unavailable","state":"OPEN","available":false}
+=== Call 2 with Course down ===
+{"courses":[],"message":"Course service is temporarily unavailable","state":"OPEN","available":false}
+=== State after 2 failures ===
+{"state":"OPEN"}
+=== Sleeping 11s for HALF_OPEN ===
+=== State after wait ===
+{"state":"HALF_OPEN"}
+=== Restarting Course Service ===
+=== Probe Call 1 ===
+{"state":"HALF_OPEN","courses":[{"courseId":1,"courseName":"Operating Systems","credits":4}],"available":true}
+=== Probe Call 2 ===
+{"state":"CLOSED","courses":[{"courseId":1,"courseName":"Operating Systems","credits":4}],"available":true}
+=== Final state ===
+{"state":"CLOSED"}

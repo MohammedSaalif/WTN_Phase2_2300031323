@@ -31,7 +31,7 @@ else:raise RuntimeError("Gateway did not become ready")
 call("GET","/users/me",expected=401)
 call("POST","/auth/register",{"name":"Forbidden","email":f"invalid-{SUFFIX}@example.test","password":PASSWORD,"role":"ADMIN"},expected=400)
 def register(role):
-    email=f"capstone-{role.lower()}-{SUFFIX}@example.test"
+    email=f"capstone-{role.lower()}-{uuid.uuid4().hex[:8]}-{SUFFIX}@example.test"
     profile=call("POST","/auth/register",{"name":"Test "+role,"email":email,"password":PASSWORD,"role":role,"ownerType":"AGENT" if role=="AGENT" else None},expected=201)
     auth=call("POST","/auth/login",{"email":email,"password":PASSWORD});assert auth["id"]==profile["id"] and auth["role"]==role
     wait_for("/users/me",auth["token"],lambda p:p["id"]==auth["id"])

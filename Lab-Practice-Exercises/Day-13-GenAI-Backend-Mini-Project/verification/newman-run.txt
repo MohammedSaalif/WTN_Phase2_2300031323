@@ -1,0 +1,126 @@
+newman
+
+Day-13 Student Management Microservices
+
+→ List students
+  GET http://localhost:8080/api/students [200 OK, 258B, 1346ms]
+  ✓  Status 200
+
+→ Create Student
+  POST http://localhost:8080/api/students [201 Created, 260B, 549ms]
+  ✓  Status 201
+
+→ Read Student
+  GET http://localhost:8080/api/students/2 [200 OK, 255B, 20ms]
+  ✓  Status 200
+  ✓  Correct ID
+
+→ Update Student
+  PUT http://localhost:8080/api/students/2 [200 OK, 255B, 52ms]
+  ✓  Status 200
+
+→ Delete Student
+  DELETE http://localhost:8080/api/students/2 [204 No Content, 112B, 29ms]
+  ✓  Status 204
+
+→ Missing Student
+  GET http://localhost:8080/api/students/2 [404 Not Found, 265B, 65ms]
+  ✓  Status 404
+
+→ Direct students comparison
+  GET http://localhost:8081/students [200 OK, 258B, 13ms]
+  ✓  Status 200
+
+→ List courses
+  GET http://localhost:8080/api/courses [200 OK, 217B, 1099ms]
+  ✓  Status 200
+
+→ Create Course
+  POST http://localhost:8080/api/courses [201 Created, 220B, 182ms]
+  ✓  Status 201
+
+→ Read Course
+  GET http://localhost:8080/api/courses/2 [200 OK, 215B, 17ms]
+  ✓  Status 200
+  ✓  Correct ID
+
+→ Update Course
+  PUT http://localhost:8080/api/courses/2 [200 OK, 215B, 24ms]
+  ✓  Status 200
+
+→ Delete Course
+  DELETE http://localhost:8080/api/courses/2 [204 No Content, 112B, 18ms]
+  ✓  Status 204
+
+→ Missing Course
+  GET http://localhost:8080/api/courses/2 [404 Not Found, 264B, 50ms]
+  ✓  Status 404
+
+→ Direct courses comparison
+  GET http://localhost:8082/courses [200 OK, 217B, 10ms]
+  ✓  Status 200
+
+→ List marks
+  GET http://localhost:8080/api/marks [200 OK, 210B, 376ms]
+  ✓  Status 200
+
+→ Create Mark
+  POST http://localhost:8080/api/marks [201 Created, 213B, 96ms]
+  ✓  Status 201
+
+→ Read Mark
+  GET http://localhost:8080/api/marks/2 [200 OK, 208B, 17ms]
+  ✓  Status 200
+  ✓  Correct ID
+
+→ Update Mark
+  PUT http://localhost:8080/api/marks/2 [200 OK, 208B, 22ms]
+  ✓  Status 200
+
+→ Delete Mark
+  DELETE http://localhost:8080/api/marks/2 [204 No Content, 112B, 18ms]
+  ✓  Status 204
+
+→ Missing Mark
+  GET http://localhost:8080/api/marks/2 [404 Not Found, 262B, 56ms]
+  ✓  Status 404
+
+→ Direct marks comparison
+  GET http://localhost:8083/marks [200 OK, 210B, 9ms]
+  ✓  Status 200
+
+→ Student retrieves courses through Feign
+  GET http://localhost:8080/api/students/1/courses [200 OK, 264B, 292ms]
+  ✓  Status 200
+
+→ Eureka registry
+  GET http://localhost:8761/eureka/apps [200 OK, 1.1kB, 32ms]
+  ✓  Status 200
+
+→ Circuit breaker state
+  GET http://localhost:8080/api/students/circuit/state [200 OK, 174B, 10ms]
+  ✓  Status 200
+
+→ View registration events consumed by Marks
+  GET http://localhost:8080/api/marks/registrations [200 OK, 244B, 14ms]
+  ✓  Status 200
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                 25 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                 25 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 28 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 5s                                            │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 2.47kB (approx)                              │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 176ms [min: 9ms, max: 1346ms, s.d.: 336ms] │
+└───────────────────────────────────────────────────────────────────┘

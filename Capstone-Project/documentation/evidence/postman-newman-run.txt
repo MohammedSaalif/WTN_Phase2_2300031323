@@ -1,0 +1,161 @@
+newman
+
+WTN Real Estate — live backend
+
+→ Reject anonymous profile
+  GET http://127.0.0.1:8080/api/users/me [401 Unauthorized, 363B, 896ms]
+  ✓  HTTP 401
+
+→ Register customer
+  POST http://127.0.0.1:8080/api/auth/register [201 Created, 514B, 1484ms]
+  ✓  HTTP 201
+
+→ Register agent
+  POST http://127.0.0.1:8080/api/auth/register [201 Created, 512B, 476ms]
+  ✓  HTTP 201
+
+→ Login customer
+  POST http://127.0.0.1:8080/api/auth/login [200 OK, 780B, 192ms]
+  ✓  HTTP 200
+  ✓  customer role
+
+→ Login agent
+  POST http://127.0.0.1:8080/api/auth/login [200 OK, 778B, 116ms]
+  ✓  HTTP 200
+
+→ Current profile (wait for event)
+  GET http://127.0.0.1:8080/api/users/me [200 OK, 509B, 100ms]
+  ✓  HTTP 200
+
+→ Customer cannot create listing
+  POST http://127.0.0.1:8080/api/properties [403 Forbidden, 485B, 762ms]
+  ✓  HTTP 403
+
+→ Create listing
+  POST http://127.0.0.1:8080/api/properties [201 Created, 677B, 440ms]
+  ✓  HTTP 201
+
+→ Agent listings
+  GET http://127.0.0.1:8080/api/properties [200 OK, 677B, 120ms]
+  ✓  HTTP 200
+
+→ Update listing
+  PUT http://127.0.0.1:8080/api/properties/8 [200 OK, 672B, 185ms]
+  ✓  HTTP 200
+
+→ Image upload (choose test-image.png)
+  POST http://127.0.0.1:8080/api/properties/8/images (node:13651) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[201 Created, 477B, 150ms]
+  ✓  HTTP 201
+
+→ Read image
+  GET http://127.0.0.1:8080/api/properties/8/images/4c9a8006-4733-4c0b-a386-7b6751e029af.png [200 OK, 486B, 25ms]
+  ✓  HTTP 200
+
+→ Find 2BHK (wait for projection)
+  GET http://127.0.0.1:8080/api/search?city=Vijayawada&bhk=2&purpose=RENT [200 OK, 1.38kB, 114ms]
+  ✓  HTTP 200
+  ✓  Projected listing
+
+→ Property details
+  GET http://127.0.0.1:8080/api/properties/8 [200 OK, 742B, 31ms]
+  ✓  HTTP 200
+
+→ Create enquiry
+  POST http://127.0.0.1:8080/api/enquiries [201 Created, 559B, 720ms]
+  ✓  HTTP 201
+
+→ Agent enquiries
+  GET http://127.0.0.1:8080/api/enquiries [200 OK, 556B, 57ms]
+  ✓  HTTP 200
+
+→ Respond to enquiry
+  PATCH http://127.0.0.1:8080/api/enquiries/3/status [200 OK, 559B, 221ms]
+  ✓  HTTP 200
+
+→ Book visit
+  POST http://127.0.0.1:8080/api/visits [201 Created, 512B, 629ms]
+  ✓  HTTP 201
+
+→ Reject duplicate slot
+  POST http://127.0.0.1:8080/api/visits [409 Conflict, 474B, 166ms]
+  ✓  HTTP 409
+
+→ Customer cannot confirm
+  PATCH http://127.0.0.1:8080/api/visits/4/status [403 Forbidden, 485B, 93ms]
+  ✓  HTTP 403
+
+→ Agent visits
+  GET http://127.0.0.1:8080/api/visits [200 OK, 509B, 69ms]
+  ✓  HTTP 200
+
+→ Confirm visit
+  PATCH http://127.0.0.1:8080/api/visits/4/status [200 OK, 507B, 122ms]
+  ✓  HTTP 200
+
+→ Customer notifications (wait for event)
+  GET http://127.0.0.1:8080/api/notifications [200 OK, 757B, 87ms]
+  ✓  HTTP 200
+  ✓  Confirmation notification
+
+→ Mark notification read
+  PATCH http://127.0.0.1:8080/api/notifications/27/read [200 OK, 530B, 234ms]
+  ✓  HTTP 200
+  ✓  Read flag
+
+→ Login administrator
+  POST http://127.0.0.1:8080/api/auth/login [200 OK, 747B, 177ms]
+  ✓  HTTP 200
+
+→ Admin users
+  GET http://127.0.0.1:8080/api/users [200 OK, 2.13kB, 96ms]
+  ✓  HTTP 200
+
+→ Admin listings
+  GET http://127.0.0.1:8080/api/properties [200 OK, 4.21kB, 120ms]
+  ✓  HTTP 200
+
+→ Admin visits
+  GET http://127.0.0.1:8080/api/visits [200 OK, 835B, 54ms]
+  ✓  HTTP 200
+
+→ Admin enquiries
+  GET http://127.0.0.1:8080/api/enquiries [200 OK, 905B, 59ms]
+  ✓  HTTP 200
+
+→ Enquiry circuit state
+  GET http://127.0.0.1:8080/api/enquiries/circuit [200 OK, 415B, 177ms]
+  ✓  HTTP 200
+
+→ Visit circuit state
+  GET http://127.0.0.1:8080/api/visits/circuit [200 OK, 415B, 179ms]
+  ✓  HTTP 200
+
+→ Mark rented
+  PATCH http://127.0.0.1:8080/api/properties/8/status [200 OK, 739B, 860ms]
+  ✓  HTTP 200
+
+→ Delete listing
+  DELETE http://127.0.0.1:8080/api/properties/8 [204 No Content, 353B, 100ms]
+  ✓  HTTP 204
+
+┌─────────────────────────┬─────────────────────┬────────────────────┐
+│                         │            executed │             failed │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│              iterations │                   1 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│                requests │                  33 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│            test-scripts │                  33 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│      prerequest-scripts │                   1 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│              assertions │                  37 │                  0 │
+├─────────────────────────┴─────────────────────┴────────────────────┤
+│ total run duration: 10.2s                                          │
+├────────────────────────────────────────────────────────────────────┤
+│ total data received: 12.1kB (approx)                               │
+├────────────────────────────────────────────────────────────────────┤
+│ average response time: 282ms [min: 25ms, max: 1484ms, s.d.: 324ms] │
+└────────────────────────────────────────────────────────────────────┘

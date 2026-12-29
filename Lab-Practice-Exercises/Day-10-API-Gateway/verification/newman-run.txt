@@ -1,0 +1,118 @@
+newman
+
+Day-10 Student Management Microservices
+
+→ List students
+  GET http://localhost:8080/api/students [200 OK, 258B, 1757ms]
+  ✓  Status 200
+
+→ Create Student
+  POST http://localhost:8080/api/students [201 Created, 260B, 471ms]
+  ✓  Status 201
+
+→ Read Student
+  GET http://localhost:8080/api/students/2 [200 OK, 255B, 25ms]
+  ✓  Status 200
+  ✓  Correct ID
+
+→ Update Student
+  PUT http://localhost:8080/api/students/2 [200 OK, 255B, 24ms]
+  ✓  Status 200
+
+→ Delete Student
+  DELETE http://localhost:8080/api/students/2 [204 No Content, 112B, 19ms]
+  ✓  Status 204
+
+→ Missing Student
+  GET http://localhost:8080/api/students/2 [404 Not Found, 265B, 54ms]
+  ✓  Status 404
+
+→ Direct students comparison
+  GET http://localhost:8081/students [200 OK, 258B, 16ms]
+  ✓  Status 200
+
+→ List courses
+  GET http://localhost:8080/api/courses [200 OK, 217B, 1021ms]
+  ✓  Status 200
+
+→ Create Course
+  POST http://localhost:8080/api/courses [201 Created, 220B, 167ms]
+  ✓  Status 201
+
+→ Read Course
+  GET http://localhost:8080/api/courses/2 [200 OK, 215B, 29ms]
+  ✓  Status 200
+  ✓  Correct ID
+
+→ Update Course
+  PUT http://localhost:8080/api/courses/2 [200 OK, 215B, 64ms]
+  ✓  Status 200
+
+→ Delete Course
+  DELETE http://localhost:8080/api/courses/2 [204 No Content, 112B, 20ms]
+  ✓  Status 204
+
+→ Missing Course
+  GET http://localhost:8080/api/courses/2 [404 Not Found, 264B, 42ms]
+  ✓  Status 404
+
+→ Direct courses comparison
+  GET http://localhost:8082/courses [200 OK, 217B, 8ms]
+  ✓  Status 200
+
+→ List marks
+  GET http://localhost:8080/api/marks [200 OK, 210B, 902ms]
+  ✓  Status 200
+
+→ Create Mark
+  POST http://localhost:8080/api/marks [201 Created, 213B, 194ms]
+  ✓  Status 201
+
+→ Read Mark
+  GET http://localhost:8080/api/marks/2 [200 OK, 208B, 20ms]
+  ✓  Status 200
+  ✓  Correct ID
+
+→ Update Mark
+  PUT http://localhost:8080/api/marks/2 [200 OK, 208B, 24ms]
+  ✓  Status 200
+
+→ Delete Mark
+  DELETE http://localhost:8080/api/marks/2 [204 No Content, 112B, 14ms]
+  ✓  Status 204
+
+→ Missing Mark
+  GET http://localhost:8080/api/marks/2 [404 Not Found, 262B, 40ms]
+  ✓  Status 404
+
+→ Direct marks comparison
+  GET http://localhost:8083/marks [200 OK, 210B, 8ms]
+  ✓  Status 200
+
+→ Student retrieves courses through Feign
+  GET http://localhost:8080/api/students/1/courses [200 OK, 217B, 221ms]
+  ✓  Status 200
+
+→ Eureka registry
+  GET http://localhost:8761/eureka/apps [200 OK, 1.1kB, 26ms]
+  ✓  Status 200
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                 23 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                 23 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 26 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 5.6s                                          │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 2.32kB (approx)                              │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 224ms [min: 8ms, max: 1757ms, s.d.: 423ms] │
+└───────────────────────────────────────────────────────────────────┘

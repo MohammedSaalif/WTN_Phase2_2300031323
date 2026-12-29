@@ -1,0 +1,89 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< com.saalif.wtn:day05-spring-testing >-----------------
+[INFO] Building Day-05-Spring-Testing 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ day05-spring-testing ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ day05-spring-testing ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 9 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ day05-spring-testing ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ day05-spring-testing ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ day05-spring-testing ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.saalif.wtn.StudentApiIntegrationTest
+16:15:05.193 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.saalif.wtn.StudentApiIntegrationTest]: StudentApiIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:15:05.623 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.saalif.wtn.StudentApplication for test class com.saalif.wtn.StudentApiIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-29T16:15:07.032+05:30  INFO 6465 --- [day05-spring-testing] [           main] c.saalif.wtn.StudentApiIntegrationTest   : Starting StudentApiIntegrationTest using Java 21.0.3 with PID 6465 (started by mdsaalif in /Users/mdsaalif/Desktop/WTN-Final-Submission/WTN-FullStack-Practice/Lab-Practice-Exercises/Day-05-Spring-Testing)
+2026-12-29T16:15:07.038+05:30  INFO 6465 --- [day05-spring-testing] [           main] c.saalif.wtn.StudentApiIntegrationTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-29T16:15:08.807+05:30  INFO 6465 --- [day05-spring-testing] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T16:15:08.926+05:30  INFO 6465 --- [day05-spring-testing] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 88 ms. Found 1 JPA repository interface.
+2026-12-29T16:15:10.138+05:30  INFO 6465 --- [day05-spring-testing] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T16:15:10.375+05:30  INFO 6465 --- [day05-spring-testing] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-29T16:15:12.089+05:30  INFO 6465 --- [day05-spring-testing] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T16:15:12.191+05:30  INFO 6465 --- [day05-spring-testing] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-29T16:15:12.711+05:30  INFO 6465 --- [day05-spring-testing] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@53c40ed6
+2026-12-29T16:15:12.716+05:30  INFO 6465 --- [day05-spring-testing] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-29T16:15:12.962+05:30  INFO 6465 --- [day05-spring-testing] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/studentdb_testing?allowPublicKeyRetrieval=true&useSSL=false]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.41
+	Default catalog/schema: studentdb_testing/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T16:15:15.381+05:30  INFO 6465 --- [day05-spring-testing] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T16:15:15.538+05:30  INFO 6465 --- [day05-spring-testing] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T16:15:15.796+05:30  INFO 6465 --- [day05-spring-testing] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-29T16:15:17.765+05:30  INFO 6465 --- [day05-spring-testing] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T16:15:17.767+05:30  INFO 6465 --- [day05-spring-testing] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T16:15:17.773+05:30  INFO 6465 --- [day05-spring-testing] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-29T16:15:17.820+05:30  INFO 6465 --- [day05-spring-testing] [           main] c.saalif.wtn.StudentApiIntegrationTest   : Started StudentApiIntegrationTest in 11.647 seconds (process running for 15.093)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/mdsaalif/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.61 s -- in com.saalif.wtn.StudentApiIntegrationTest
+[INFO] Running com.saalif.wtn.StudentServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.622 s -- in com.saalif.wtn.StudentServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  26.307 s
+[INFO] Finished at: 2026-12-29T16:15:21+05:30
+[INFO] ------------------------------------------------------------------------

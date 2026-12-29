@@ -27,7 +27,15 @@ public class GatewaySecurity {
          .oauth2ResourceServer(o->o.jwt(j->{})).build();
     }
     @Bean UrlBasedCorsConfigurationSource cors(@Value("${app.frontend-origin}") String origin) {
-        CorsConfiguration config=new CorsConfiguration(); config.setAllowedOrigins(List.of(origin));
+        List<String> origins = new java.util.ArrayList<>();
+        for (String raw : origin.split(",")) {
+            String trimmed = raw.trim();
+            if (trimmed.isEmpty()) continue;
+            origins.add(trimmed);
+            if (trimmed.contains("://localhost")) origins.add(trimmed.replace("://localhost", "://127.0.0.1"));
+            else if (trimmed.contains("://127.0.0.1")) origins.add(trimmed.replace("://127.0.0.1", "://localhost"));
+        }
+        CorsConfiguration config=new CorsConfiguration(); config.setAllowedOrigins(origins.stream().distinct().toList());
         config.setAllowedMethods(List.of("GET","POST","PUT","DELETE","PATCH","OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization","Content-Type")); 
         UrlBasedCorsConfigurationSource source=new UrlBasedCorsConfigurationSource(); source.registerCorsConfiguration("/**",config); return source;
