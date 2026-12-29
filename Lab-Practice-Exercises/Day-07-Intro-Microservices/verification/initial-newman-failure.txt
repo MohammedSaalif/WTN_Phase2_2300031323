@@ -1,0 +1,77 @@
+newman
+
+Day-07 Monolith
+
+→ List departments
+  GET http://localhost:8080/departments [200 OK, 212B, 208ms]
+  ✓  Status 200
+
+→ Add Department
+  POST http://localhost:8080/departments [400 Bad Request, 241B, 682ms]
+  1. Status 201
+
+→ List students
+  GET http://localhost:8080/students [200 OK, 273B, 47ms]
+  ✓  Status 200
+
+→ Add Student
+  POST http://localhost:8080/students [400 Bad Request, 238B, 124ms]
+  2. Status 201
+
+→ List courses
+  GET http://localhost:8080/courses [200 OK, 222B, 91ms]
+  ✓  Status 200
+
+→ Add Course
+  POST http://localhost:8080/courses [400 Bad Request, 237B, 76ms]
+  3. Status 201
+
+→ List marks
+  GET http://localhost:8080/marks [200 OK, 210B, 56ms]
+  ✓  Status 200
+
+→ Add Mark
+  POST http://localhost:8080/marks [400 Bad Request, 235B, 59ms]
+  4. Status 201
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                  8 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                  8 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                  8 │                  4 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 2.2s                                          │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 667B (approx)                                │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 167ms [min: 47ms, max: 682ms, s.d.: 200ms] │
+└───────────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                [39m
+[90m    [39m[90m                [39m[90m                                                       [39m
+ 1.  AssertionError  Status 201                                            
+                     expected response to have status code 201 but got 400 
+                     at assertion:0 in test-script                         
+                     inside "Add Department"                               
+[90m    [39m[90m                [39m[90m                                                       [39m
+ 2.  AssertionError  Status 201                                            
+                     expected response to have status code 201 but got 400 
+                     at assertion:0 in test-script                         
+                     inside "Add Student"                                  
+[90m    [39m[90m                [39m[90m                                                       [39m
+ 3.  AssertionError  Status 201                                            
+                     expected response to have status code 201 but got 400 
+                     at assertion:0 in test-script                         
+                     inside "Add Course"                                   
+[90m    [39m[90m                [39m[90m                                                       [39m
+ 4.  AssertionError  Status 201                                            
+                     expected response to have status code 201 but got 400 
+                     at assertion:0 in test-script                         
+                     inside "Add Mark"                                     

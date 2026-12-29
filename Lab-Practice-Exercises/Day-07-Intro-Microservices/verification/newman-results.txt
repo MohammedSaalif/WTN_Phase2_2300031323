@@ -1,0 +1,55 @@
+newman
+
+Day-07 Monolith
+
+→ List departments
+  GET http://localhost:8080/departments [200 OK, 212B, 413ms]
+  ✓  Status 200
+
+→ Add Department
+  POST http://localhost:8080/departments [201 Created, 210B, 113ms]
+  ✓  Status 201
+
+→ List students
+  GET http://localhost:8080/students [200 OK, 273B, 36ms]
+  ✓  Status 200
+
+→ Add Student
+  POST http://localhost:8080/students [201 Created, 274B, 49ms]
+  ✓  Status 201
+
+→ List courses
+  GET http://localhost:8080/courses [200 OK, 222B, 34ms]
+  ✓  Status 200
+
+→ Add Course
+  POST http://localhost:8080/courses [201 Created, 223B, 28ms]
+  ✓  Status 201
+
+→ List marks
+  GET http://localhost:8080/marks [200 OK, 210B, 107ms]
+  ✓  Status 200
+
+→ Add Mark
+  POST http://localhost:8080/marks [201 Created, 213B, 54ms]
+  ✓  Status 201
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                  8 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                  8 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                  8 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 1382ms                                        │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 567B (approx)                                │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 104ms [min: 28ms, max: 413ms, s.d.: 120ms] │
+└───────────────────────────────────────────────────────────────────┘

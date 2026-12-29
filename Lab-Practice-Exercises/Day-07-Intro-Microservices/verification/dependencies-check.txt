@@ -1,0 +1,1 @@
+PASS: Unknown department, missing student, and invalid course department each rejected with HTTP 400

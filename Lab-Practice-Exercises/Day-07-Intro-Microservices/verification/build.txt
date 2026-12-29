@@ -1,0 +1,38 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.saalif.wtn:day07-monolith >--------------------
+[INFO] Building day07-monolith 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ day07-monolith ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ day07-monolith ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ day07-monolith ---
+[INFO] skip non existing resourceDirectory WTN-FullStack-Practice/Lab-Practice-Exercises/Day-07-Intro-Microservices/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ day07-monolith ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ day07-monolith ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ day07-monolith ---
+[INFO] Building jar: WTN-FullStack-Practice/Lab-Practice-Exercises/Day-07-Intro-Microservices/target/day07-monolith-1.0.0.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.1:repackage (repackage) @ day07-monolith ---
+[INFO] Replacing main artifact WTN-FullStack-Practice/Lab-Practice-Exercises/Day-07-Intro-Microservices/target/day07-monolith-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to WTN-FullStack-Practice/Lab-Practice-Exercises/Day-07-Intro-Microservices/target/day07-monolith-1.0.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  16.514 s
+[INFO] Finished at: 2026-12-29T12:26:55+05:30
+[INFO] ------------------------------------------------------------------------
+
+[Cloud test directory prefixes redacted; output otherwise preserved.]
