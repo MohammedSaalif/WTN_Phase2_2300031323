@@ -1,0 +1,67 @@
+[Cloud workspace path prefixes redacted and ANSI colors removed where applicable; execution results otherwise unchanged.]
+=== Day 19 real build/test on 2026-12-29 07:04:31 UTC ===
+v24.24.0
+11.21.3
+npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-19@1.0.0 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.37 kB │ gzip:  0.27 kB
+dist/assets/index-CQQh04CO.css    1.21 kB │ gzip:  0.62 kB
+dist/assets/index-jRqpZI7v.js   220.81 kB │ gzip: 69.30 kB
+
+✓ built in 4.13s
+npm test (Vitest/jsdom component and behavior tests; not browser screenshots)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-19@1.0.0 test
+> vitest run --maxWorkers=1
+
+
+ RUN  v5.1.2 <project>/Lab-Practice-Exercises/Day-19-React-HOC-RenderProps
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:35:16
+   Duration  58.81s (environment 89%, tests 5%, import 4%, transform 2%)
+
+npm run dev and retrieve actual Vite HTML and JSX
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-19@1.0.0 dev
+> vite --port 5119 --strictPort --host 127.0.0.1
+
+12:36:44 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v8.4.6  ready in 25811 ms
+
+  ➜  Local:   http://127.0.0.1:5119/
+12:36:51 PM [vite] (client) [optimizer] scanning dependencies...
+GET /: 328 bytes HTTP 200
+GET /src/App.jsx: 13319 bytes HTTP 200
+PASS: source compiled, component tests passed, Vite real server rendered module response.
+
+Final source build after Chromium finding: Stable displayName for production-bundled HOC
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-19@1.0.0 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.37 kB │ gzip:  0.27 kB
+dist/assets/index-CQQh04CO.css    1.21 kB │ gzip:  0.62 kB
+dist/assets/index-iTKhzCoh.js   220.87 kB │ gzip: 69.34 kB
+
+✓ built in 3.22s

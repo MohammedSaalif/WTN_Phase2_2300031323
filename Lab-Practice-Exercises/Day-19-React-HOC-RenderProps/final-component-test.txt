@@ -1,0 +1,10 @@
+[Cloud workspace path prefixes redacted and ANSI colors removed where applicable; execution results otherwise unchanged.]
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-19@1.0.0 test
+> vitest run --max
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:45:17
+   Duration  10.29s (environment 58%, transform 24%, tests 13%, import 5%)
+

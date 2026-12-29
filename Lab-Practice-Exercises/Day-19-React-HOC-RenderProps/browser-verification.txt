@@ -1,0 +1,2 @@
+Both HOC wrappers and render-prop interaction verified.
+HTTP 200; no browser page or console errors. Actual Chromium screenshot(s) saved in screenshots/.
