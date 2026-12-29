@@ -1,0 +1,299 @@
+{
+  "info": {
+    "name": "Day 03 - Spring Data JPA Advanced Operations",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "createdStudentId",
+      "value": ""
+    },
+    {
+      "key": "createdEmail",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Page 0 by name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students?page=0&size=2&sortBy=studentName"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Two records per page\",()=>pm.expect(pm.response.json().content.length).to.be.at.most(2));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sort marks descending",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students?page=0&size=2&sortBy=marks&descending=true"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+              "const s=pm.response.json().content; pm.test(\"Descending marks\",()=>pm.expect(s[0].marks).to.be.at.least(s[1].marks));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Department lookup",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students/department?department=CSE"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"CSE relationships\",()=>pm.expect(pm.response.json().every(s=>s.department.name===\"CSE\")).to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Custom JPQL qualified list",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students/qualified?department=CSE&min=80"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JPQL predicates applied\",()=>pm.expect(pm.response.json().every(s=>s.department.name===\"CSE\"&&s.marks>=80)).to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Departments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students/departments"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students/courses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Saanvi Demo\",\n  \"email\": \"{{createdEmail}}\",\n  \"marks\": 88.5,\n  \"departmentId\": 1,\n  \"city\": \"Vijayawada\",\n  \"locality\": \"Patamata\",\n  \"courseIds\": [\n    1,\n    2\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"createdStudentId\");",
+              "pm.collectionVariables.set(\"createdEmail\",\"demo.\"+Date.now()+\"@example.test\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 201\", () => pm.response.to.have.status(201));",
+              "const s=pm.response.json();",
+              "pm.test(\"Assigned ID\",()=>pm.expect(s.studentId).to.be.a(\"number\"));",
+              "if(pm.response.code===201)pm.collectionVariables.set(\"createdStudentId\",String(s.studentId));",
+              "pm.test(\"Address Department Courses\",()=>{pm.expect(s.address.city).to.eql(\"Vijayawada\");pm.expect(s.department.name).to.eql(\"CSE\");pm.expect(s.courses.length).to.eql(2);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get created student",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students/{{createdStudentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Correct email\",()=>pm.expect(pm.response.json().email).to.eql(pm.collectionVariables.get(\"createdEmail\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students/{{createdStudentId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Saanvi Demo\",\n  \"email\": \"{{createdEmail}}\",\n  \"marks\": 94.5,\n  \"departmentId\": 1,\n  \"city\": \"Vijayawada\",\n  \"locality\": \"Patamata\",\n  \"courseIds\": [\n    1,\n    2\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Marks updated\",()=>pm.expect(pm.response.json().marks).to.eql(94.5));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get updated student",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students/{{createdStudentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Update persisted\",()=>pm.expect(pm.response.json().marks).to.eql(94.5));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete student",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/students/{{createdStudentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Deleted ID not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students/{{createdStudentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
