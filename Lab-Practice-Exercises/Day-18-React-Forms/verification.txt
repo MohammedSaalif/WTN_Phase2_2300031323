@@ -1,0 +1,72 @@
+[Cloud workspace path prefixes redacted and ANSI colors removed where applicable; execution results otherwise unchanged.]
+=== Day 18 real build/test on 2026-12-29 07:03:20 UTC ===
+v24.24.0
+11.21.3
+npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-18@1.0.0 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 16 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.36 kB │ gzip:  0.27 kB
+dist/assets/index-CQQh04CO.css    1.21 kB │ gzip:  0.62 kB
+dist/assets/index-DLbxIlxX.js   221.22 kB │ gzip: 69.45 kB
+
+✓ built in 9.58s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 5.7s of the 9.5s build (60%).
+
+  total  %build  calls   avg   max  callback
+   4.6s     49%      1  4.6s  4.6s  plugin vite:css-post · renderChunk
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+npm test (Vitest/jsdom component and behavior tests; not browser screenshots)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-18@1.0.0 test
+> vitest run --maxWorkers=1
+
+
+ RUN  v5.1.2 <project>/Lab-Practice-Exercises/Day-18-React-Forms
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:34:03
+   Duration  17.17s (environment 53%, tests 29%, transform 12%, import 6%)
+
+npm run dev and retrieve actual Vite HTML and JSX
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-18@1.0.0 dev
+> vite --port 5118 --strictPort --host 127.0.0.1
+
+
+  VITE v8.4.6  ready in 1606 ms
+
+  ➜  Local:   http://127.0.0.1:5118/
+GET /: 325 bytes HTTP 200
+GET /src/App.jsx: 17101 bytes HTTP 200
+PASS: source compiled, component tests passed, Vite real server rendered module response.
+
+Final source build after Chromium finding: Explicit accessible select labels
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-18@1.0.0 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 16 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.36 kB │ gzip:  0.27 kB
+dist/assets/index-CQQh04CO.css    1.21 kB │ gzip:  0.62 kB
+dist/assets/index-BgaYcv4K.js   221.27 kB │ gzip: 69.47 kB
+
+✓ built in 1.24s
