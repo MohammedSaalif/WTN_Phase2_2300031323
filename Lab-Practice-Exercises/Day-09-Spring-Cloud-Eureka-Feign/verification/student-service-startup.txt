@@ -1,0 +1,270 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-29T12:44:03.313+05:30  INFO 178 --- [student-service] [           main] com.saalif.wtn.StudentApplication        : Starting StudentApplication v1.0.0 using Java 21.0.13.1 with PID 178 (WTN-FullStack-Practice/Lab-Practice-Exercises/Day-09-Spring-Cloud-Eureka-Feign/src/student-service/target/student-service-1.0.0.jar started by agent in <isolated-test-workspace>)
+2026-12-29T12:44:03.357+05:30  INFO 178 --- [student-service] [           main] com.saalif.wtn.StudentApplication        : No active profile set, falling back to 1 default profile: "default"
+2026-12-29T12:44:39.590+05:30  INFO 178 --- [student-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=4e8d248a-e2dd-362c-8a35-b4735e83c25c
+2026-12-29T12:44:59.203+05:30  INFO 178 --- [student-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-12-29T12:44:59.460+05:30  INFO 178 --- [student-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-29T12:44:59.461+05:30  INFO 178 --- [student-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-29T12:45:00.354+05:30  INFO 178 --- [student-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 51729 ms
+2026-12-29T12:45:06.016+05:30  INFO 178 --- [student-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : For 'course-service' URL not provided. Will try picking an instance via load-balancing.
+2026-12-29T12:45:15.483+05:30  INFO 178 --- [student-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-12-29T12:45:16.912+05:30  WARN 178 --- [student-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-29T12:45:16.991+05:30  INFO 178 --- [student-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-29T12:45:17.239+05:30  INFO 178 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-29T12:45:17.265+05:30  INFO 178 --- [student-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-29T12:45:17.387+05:30  INFO 178 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-29T12:45:17.387+05:30  INFO 178 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-29T12:45:17.388+05:30  INFO 178 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-29T12:45:17.388+05:30  INFO 178 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-29T12:45:17.388+05:30  INFO 178 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-29T12:45:17.389+05:30  INFO 178 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-12-29T12:45:17.392+05:30  INFO 178 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-29T12:45:20.129+05:30  INFO 178 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-29T12:45:20.140+05:30  INFO 178 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 5
+2026-12-29T12:45:20.157+05:30  INFO 178 --- [student-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-29T12:45:20.164+05:30  INFO 178 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1798528520163 with initial instances count: 0
+2026-12-29T12:45:20.176+05:30  INFO 178 --- [student-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application STUDENT-SERVICE with eureka with status UP
+2026-12-29T12:45:20.179+05:30  INFO 178 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1798528520179, current=UP, previous=STARTING]
+2026-12-29T12:45:20.231+05:30  INFO 178 --- [student-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_STUDENT-SERVICE/d92bd677dde1:student-service:8081: registering service...
+2026-12-29T12:45:20.394+05:30  INFO 178 --- [student-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-12-29T12:45:20.418+05:30  INFO 178 --- [student-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8081
+2026-12-29T12:45:20.846+05:30  INFO 178 --- [student-service] [           main] com.saalif.wtn.StudentApplication        : Started StudentApplication in 97.288 seconds (process running for 113.855)
+2026-12-29T12:45:21.428+05:30  INFO 178 --- [student-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_STUDENT-SERVICE/d92bd677dde1:student-service:8081 - registration status: 204
+2026-12-29T12:45:25.180+05:30  INFO 178 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-29T12:45:25.182+05:30  INFO 178 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-29T12:45:25.182+05:30  INFO 178 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-29T12:45:25.185+05:30  INFO 178 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-29T12:45:25.186+05:30  INFO 178 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-29T12:45:25.187+05:30  INFO 178 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-29T12:45:25.187+05:30  INFO 178 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-29T12:45:25.309+05:30  INFO 178 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-29T12:45:30.336+05:30  INFO 178 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-29T12:45:30.337+05:30  INFO 178 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-29T12:45:30.337+05:30  INFO 178 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-29T12:45:30.337+05:30  INFO 178 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-29T12:45:30.337+05:30  INFO 178 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-29T12:45:30.341+05:30  INFO 178 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-29T12:45:30.343+05:30  INFO 178 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-29T12:45:30.438+05:30  INFO 178 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-29T12:45:31.687+05:30  INFO 178 --- [student-service] [ionShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application STUDENT-SERVICE with eureka with status DOWN
+2026-12-29T12:45:31.689+05:30  INFO 178 --- [student-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1798528531689, current=DOWN, previous=UP]
+2026-12-29T12:45:31.705+05:30  INFO 178 --- [student-service] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-29T12:45:31.707+05:30  INFO 178 --- [student-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_STUDENT-SERVICE/d92bd677dde1:student-service:8081: registering service...
+2026-12-29T12:45:31.716+05:30  INFO 178 --- [student-service] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-29T12:45:31.756+05:30  INFO 178 --- [student-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...
+2026-12-29T12:45:31.985+05:30  INFO 178 --- [student-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_STUDENT-SERVICE/d92bd677dde1:student-service:8081 - registration status: 204
+2026-12-29T12:45:31.997+05:30  INFO 178 --- [student-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Unregistering ...
+2026-12-29T12:45:32.138+05:30  INFO 178 --- [student-service] [ionShutdownHook] o.a.h.c.h.i.c.HttpRequestRetryExec       : ex-0000000008 recoverable I/O exception (org.apache.hc.core5.http.NoHttpResponseException) caught when sending request to http://localhost:8761;request will be automatically re-executed in 0 MILLISECONDS (exec count 2)
+2026-12-29T12:45:32.160+05:30  INFO 178 --- [student-service] [ionShutdownHook] c.n.d.s.t.d.RedirectingEurekaHttpClient  : Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/} exception=I/O error on DELETE request for "http://localhost:8761/eureka/apps/STUDENT-SERVICE/d92bd677dde1:student-service:8081": Connect to http://localhost:8761 failed: Connection refused (connect failed)
+
+org.springframework.web.client.ResourceAccessException: I/O error on DELETE request for "http://localhost:8761/eureka/apps/STUDENT-SERVICE/d92bd677dde1:student-service:8081": Connect to http://localhost:8761 failed: Connection refused (connect failed)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.createResourceAccessException(DefaultRestClient.java:729) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:574) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:522) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.web.client.RestClient$RequestHeadersSpec.exchange(RestClient.java:748) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.executeAndExtract(DefaultRestClient.java:875) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.toBodilessEntity(DefaultRestClient.java:839) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.cloud.netflix.eureka.http.RestClientEurekaHttpClient.cancel(RestClientEurekaHttpClient.java:73) ~[spring-cloud-netflix-eureka-client-5.1.1.jar!/:5.1.1]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$2.execute(EurekaHttpClientDecorator.java:74) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.execute(RedirectingEurekaHttpClient.java:90) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$2.execute(EurekaHttpClientDecorator.java:74) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:120) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$2.execute(EurekaHttpClientDecorator.java:74) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.DiscoveryClient.unregister(DiscoveryClient.java:934) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.DiscoveryClient.shutdown(DiscoveryClient.java:915) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:442) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeDestroyMethods(InitDestroyAnnotationBeanPostProcessor.java:400) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeDestruction(InitDestroyAnnotationBeanPostProcessor.java:226) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.destroy(DisposableBeanAdapter.java:189) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.run(DisposableBeanAdapter.java:182) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.cloud.context.scope.GenericScope$BeanLifecycleWrapper.destroy(GenericScope.java:388) ~[spring-cloud-context-5.1.1.jar!/:5.1.1]
+	at org.springframework.cloud.context.scope.GenericScope.destroy(GenericScope.java:133) ~[spring-cloud-context-5.1.1.jar!/:5.1.1]
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.destroy(DisposableBeanAdapter.java:198) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroyBean(DefaultSingletonBeanRegistry.java:784) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroySingleton(DefaultSingletonBeanRegistry.java:734) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.destroySingleton(DefaultListableBeanFactory.java:1505) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroySingletons(DefaultSingletonBeanRegistry.java:693) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.destroySingletons(DefaultListableBeanFactory.java:1498) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.context.support.AbstractApplicationContext.destroyBeans(AbstractApplicationContext.java:1236) ~[spring-context-7.1.1.jar!/:7.1.1]
+	at org.springframework.context.support.AbstractApplicationContext.doClose(AbstractApplicationContext.java:1197) ~[spring-context-7.1.1.jar!/:7.1.1]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.doClose(ServletWebServerApplicationContext.java:165) ~[spring-boot-web-server-4.2.1.jar!/:4.2.1]
+	at org.springframework.context.support.AbstractApplicationContext.close(AbstractApplicationContext.java:1143) ~[spring-context-7.1.1.jar!/:7.1.1]
+	at org.springframework.boot.SpringApplicationShutdownHook.closeAndWait(SpringApplicationShutdownHook.java:136) ~[spring-boot-4.2.1.jar!/:4.2.1]
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
+	at org.springframework.boot.SpringApplicationShutdownHook.run(SpringApplicationShutdownHook.java:105) ~[spring-boot-4.2.1.jar!/:4.2.1]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8761 failed: Connection refused (connect failed)
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[na:na]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:694) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592) ~[na:na]
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[na:na]
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[na:na]
+	at org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:219) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:547) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:164) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:174) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.ConnectExec.execute(ConnectExec.java:144) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.ProtocolExec.execute(ProtocolExec.java:192) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.ContentCompressionExec.execute(ContentCompressionExec.java:138) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec.execute(HttpRequestRetryExec.java:112) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.RedirectExec.execute(RedirectExec.java:110) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.InternalHttpClient.doExecute(InternalHttpClient.java:186) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:87) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:55) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.classic.HttpClient.executeOpen(HttpClient.java:183) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.springframework.http.client.HttpComponentsClientHttpRequest.executeInternal(HttpComponentsClientHttpRequest.java:88) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:76) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:69) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeWithRequestAndBody(AbstractBufferingClientHttpRequest.java:78) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.http.client.InterceptingClientHttpRequest$EndOfChainRequestExecution.execute(InterceptingClientHttpRequest.java:91) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.cloud.netflix.eureka.http.RestClientTransportClientFactory.lambda$newClient$2(RestClientTransportClientFactory.java:111) ~[spring-cloud-netflix-eureka-client-5.1.1.jar!/:5.1.1]
+	at org.springframework.http.client.ClientHttpRequestInterceptor.lambda$apply$0(ClientHttpRequestInterceptor.java:78) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.http.client.InterceptingClientHttpRequest.executeInternal(InterceptingClientHttpRequest.java:62) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:39) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:69) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:564) ~[spring-web-7.1.1.jar!/:7.1.1]
+	... 39 common frames omitted
+
+2026-12-29T12:45:32.279+05:30  WARN 178 --- [student-service] [ionShutdownHook] c.n.d.s.t.d.RetryableEurekaHttpClient    : Request execution failed with message: I/O error on DELETE request for "http://localhost:8761/eureka/apps/STUDENT-SERVICE/d92bd677dde1:student-service:8081": Connect to http://localhost:8761 failed: Connection refused (connect failed)
+2026-12-29T12:45:32.288+05:30  INFO 178 --- [student-service] [ionShutdownHook] c.n.d.s.t.d.RedirectingEurekaHttpClient  : Request execution error. endpoint=DefaultEndpoint{ serviceUrl='http://localhost:8761/eureka/}, exception=I/O error on DELETE request for "http://localhost:8761/eureka/apps/STUDENT-SERVICE/d92bd677dde1:student-service:8081": Connect to http://localhost:8761 failed: Connection refused (connect failed)
+
+org.springframework.web.client.ResourceAccessException: I/O error on DELETE request for "http://localhost:8761/eureka/apps/STUDENT-SERVICE/d92bd677dde1:student-service:8081": Connect to http://localhost:8761 failed: Connection refused (connect failed)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.createResourceAccessException(DefaultRestClient.java:729) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:574) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:522) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.web.client.RestClient$RequestHeadersSpec.exchange(RestClient.java:748) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.executeAndExtract(DefaultRestClient.java:875) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.toBodilessEntity(DefaultRestClient.java:839) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.cloud.netflix.eureka.http.RestClientEurekaHttpClient.cancel(RestClientEurekaHttpClient.java:73) ~[spring-cloud-netflix-eureka-client-5.1.1.jar!/:5.1.1]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$2.execute(EurekaHttpClientDecorator.java:74) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.executeOnNewServer(RedirectingEurekaHttpClient.java:120) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient.execute(RedirectingEurekaHttpClient.java:79) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$2.execute(EurekaHttpClientDecorator.java:74) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:120) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$2.execute(EurekaHttpClientDecorator.java:74) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.DiscoveryClient.unregister(DiscoveryClient.java:934) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.DiscoveryClient.shutdown(DiscoveryClient.java:915) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:442) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeDestroyMethods(InitDestroyAnnotationBeanPostProcessor.java:400) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeDestruction(InitDestroyAnnotationBeanPostProcessor.java:226) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.destroy(DisposableBeanAdapter.java:189) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.run(DisposableBeanAdapter.java:182) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.cloud.context.scope.GenericScope$BeanLifecycleWrapper.destroy(GenericScope.java:388) ~[spring-cloud-context-5.1.1.jar!/:5.1.1]
+	at org.springframework.cloud.context.scope.GenericScope.destroy(GenericScope.java:133) ~[spring-cloud-context-5.1.1.jar!/:5.1.1]
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.destroy(DisposableBeanAdapter.java:198) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroyBean(DefaultSingletonBeanRegistry.java:784) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroySingleton(DefaultSingletonBeanRegistry.java:734) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.destroySingleton(DefaultListableBeanFactory.java:1505) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroySingletons(DefaultSingletonBeanRegistry.java:693) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.destroySingletons(DefaultListableBeanFactory.java:1498) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.context.support.AbstractApplicationContext.destroyBeans(AbstractApplicationContext.java:1236) ~[spring-context-7.1.1.jar!/:7.1.1]
+	at org.springframework.context.support.AbstractApplicationContext.doClose(AbstractApplicationContext.java:1197) ~[spring-context-7.1.1.jar!/:7.1.1]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.doClose(ServletWebServerApplicationContext.java:165) ~[spring-boot-web-server-4.2.1.jar!/:4.2.1]
+	at org.springframework.context.support.AbstractApplicationContext.close(AbstractApplicationContext.java:1143) ~[spring-context-7.1.1.jar!/:7.1.1]
+	at org.springframework.boot.SpringApplicationShutdownHook.closeAndWait(SpringApplicationShutdownHook.java:136) ~[spring-boot-4.2.1.jar!/:4.2.1]
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
+	at org.springframework.boot.SpringApplicationShutdownHook.run(SpringApplicationShutdownHook.java:105) ~[spring-boot-4.2.1.jar!/:4.2.1]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8761 failed: Connection refused (connect failed)
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[na:na]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:694) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592) ~[na:na]
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[na:na]
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[na:na]
+	at org.apache.hc.client5.http.impl.io.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:219) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager.connect(PoolingHttpClientConnectionManager.java:547) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:164) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.InternalExecRuntime.connectEndpoint(InternalExecRuntime.java:174) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.ConnectExec.execute(ConnectExec.java:144) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.ProtocolExec.execute(ProtocolExec.java:192) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.ContentCompressionExec.execute(ContentCompressionExec.java:138) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.HttpRequestRetryExec.execute(HttpRequestRetryExec.java:112) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.RedirectExec.execute(RedirectExec.java:110) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.ExecChainElement.execute(ExecChainElement.java:51) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.InternalHttpClient.doExecute(InternalHttpClient.java:186) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:87) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:55) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.apache.hc.client5.http.classic.HttpClient.executeOpen(HttpClient.java:183) ~[httpclient5-5.6.5.jar!/:5.6.5]
+	at org.springframework.http.client.HttpComponentsClientHttpRequest.executeInternal(HttpComponentsClientHttpRequest.java:88) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:76) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:69) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeWithRequestAndBody(AbstractBufferingClientHttpRequest.java:78) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.http.client.InterceptingClientHttpRequest$EndOfChainRequestExecution.execute(InterceptingClientHttpRequest.java:91) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.cloud.netflix.eureka.http.RestClientTransportClientFactory.lambda$newClient$2(RestClientTransportClientFactory.java:111) ~[spring-cloud-netflix-eureka-client-5.1.1.jar!/:5.1.1]
+	at org.springframework.http.client.ClientHttpRequestInterceptor.lambda$apply$0(ClientHttpRequestInterceptor.java:78) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.http.client.InterceptingClientHttpRequest.executeInternal(InterceptingClientHttpRequest.java:62) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.http.client.AbstractBufferingClientHttpRequest.executeInternal(AbstractBufferingClientHttpRequest.java:39) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:69) ~[spring-web-7.1.1.jar!/:7.1.1]
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:564) ~[spring-web-7.1.1.jar!/:7.1.1]
+	... 40 common frames omitted
+
+2026-12-29T12:45:32.295+05:30  WARN 178 --- [student-service] [ionShutdownHook] c.n.d.s.t.d.RetryableEurekaHttpClient    : Request execution failed with message: I/O error on DELETE request for "http://localhost:8761/eureka/apps/STUDENT-SERVICE/d92bd677dde1:student-service:8081": Connect to http://localhost:8761 failed: Connection refused (connect failed)
+2026-12-29T12:45:32.306+05:30 ERROR 178 --- [student-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_STUDENT-SERVICE/d92bd677dde1:student-service:8081 - de-registration failedCannot execute request on any known server
+
+com.netflix.discovery.shared.transport.TransportException: Cannot execute request on any known server
+	at com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient.execute(RetryableEurekaHttpClient.java:112) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator$2.execute(EurekaHttpClientDecorator.java:74) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.SessionedEurekaHttpClient.execute(SessionedEurekaHttpClient.java:76) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.shared.transport.decorator.EurekaHttpClientDecorator.cancel(EurekaHttpClientDecorator.java:71) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.DiscoveryClient.unregister(DiscoveryClient.java:934) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at com.netflix.discovery.DiscoveryClient.shutdown(DiscoveryClient.java:915) ~[eureka-client-2.0.6.jar!/:2.0.6]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:442) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeDestroyMethods(InitDestroyAnnotationBeanPostProcessor.java:400) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeDestruction(InitDestroyAnnotationBeanPostProcessor.java:226) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.destroy(DisposableBeanAdapter.java:189) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.run(DisposableBeanAdapter.java:182) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.cloud.context.scope.GenericScope$BeanLifecycleWrapper.destroy(GenericScope.java:388) ~[spring-cloud-context-5.1.1.jar!/:5.1.1]
+	at org.springframework.cloud.context.scope.GenericScope.destroy(GenericScope.java:133) ~[spring-cloud-context-5.1.1.jar!/:5.1.1]
+	at org.springframework.beans.factory.support.DisposableBeanAdapter.destroy(DisposableBeanAdapter.java:198) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroyBean(DefaultSingletonBeanRegistry.java:784) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroySingleton(DefaultSingletonBeanRegistry.java:734) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.destroySingleton(DefaultListableBeanFactory.java:1505) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.destroySingletons(DefaultSingletonBeanRegistry.java:693) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.destroySingletons(DefaultListableBeanFactory.java:1498) ~[spring-beans-7.1.1.jar!/:7.1.1]
+	at org.springframework.context.support.AbstractApplicationContext.destroyBeans(AbstractApplicationContext.java:1236) ~[spring-context-7.1.1.jar!/:7.1.1]
+	at org.springframework.context.support.AbstractApplicationContext.doClose(AbstractApplicationContext.java:1197) ~[spring-context-7.1.1.jar!/:7.1.1]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.doClose(ServletWebServerApplicationContext.java:165) ~[spring-boot-web-server-4.2.1.jar!/:4.2.1]
+	at org.springframework.context.support.AbstractApplicationContext.close(AbstractApplicationContext.java:1143) ~[spring-context-7.1.1.jar!/:7.1.1]
+	at org.springframework.boot.SpringApplicationShutdownHook.closeAndWait(SpringApplicationShutdownHook.java:136) ~[spring-boot-4.2.1.jar!/:4.2.1]
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
+	at org.springframework.boot.SpringApplicationShutdownHook.run(SpringApplicationShutdownHook.java:105) ~[spring-boot-4.2.1.jar!/:4.2.1]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-12-29T12:45:32.333+05:30  INFO 178 --- [student-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Completed shut down of DiscoveryClient
+
+[Cloud test directory prefixes redacted; output otherwise preserved.]

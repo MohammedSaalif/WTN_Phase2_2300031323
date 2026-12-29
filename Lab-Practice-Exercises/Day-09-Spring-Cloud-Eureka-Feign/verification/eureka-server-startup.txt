@@ -1,0 +1,90 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-29T12:42:02.845+05:30  INFO 5 --- [eureka-server] [           main] com.saalif.wtn.DiscoveryApplication      : Starting DiscoveryApplication v1.0.0 using Java 21.0.13.1 with PID 5 (WTN-FullStack-Practice/Lab-Practice-Exercises/Day-09-Spring-Cloud-Eureka-Feign/src/eureka-server/target/eureka-server-1.0.0.jar started by agent in <isolated-test-workspace>)
+2026-12-29T12:42:02.850+05:30  INFO 5 --- [eureka-server] [           main] com.saalif.wtn.DiscoveryApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-12-29T12:42:55.208+05:30  INFO 5 --- [eureka-server] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=de9ef4b3-de3d-33ee-9040-1749dd5444ab
+2026-12-29T12:42:59.484+05:30  INFO 5 --- [eureka-server] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8761 (http)
+2026-12-29T12:42:59.711+05:30  INFO 5 --- [eureka-server] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-29T12:42:59.712+05:30  INFO 5 --- [eureka-server] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-29T12:43:01.711+05:30  INFO 5 --- [eureka-server] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 57904 ms
+2026-12-29T12:43:14.547+05:30  INFO 5 --- [eureka-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON encoding codec LegacyJacksonJson
+2026-12-29T12:43:14.549+05:30  INFO 5 --- [eureka-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON decoding codec LegacyJacksonJson
+2026-12-29T12:43:17.243+05:30  INFO 5 --- [eureka-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML encoding codec XStreamXml
+2026-12-29T12:43:17.243+05:30  INFO 5 --- [eureka-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML decoding codec XStreamXml
+2026-12-29T12:43:18.652+05:30  INFO 5 --- [eureka-server] [           main] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-12-29T12:43:22.309+05:30  WARN 5 --- [eureka-server] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-29T12:43:22.431+05:30  INFO 5 --- [eureka-server] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-29T12:43:22.605+05:30  INFO 5 --- [eureka-server] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-29T12:43:22.608+05:30  INFO 5 --- [eureka-server] [           main] com.netflix.discovery.DiscoveryClient    : Client configured to neither register nor query for data.
+2026-12-29T12:43:22.677+05:30  INFO 5 --- [eureka-server] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1798528402675 with initial instances count: 0
+2026-12-29T12:43:22.834+05:30  INFO 5 --- [eureka-server] [           main] c.n.eureka.DefaultEurekaServerContext    : Initializing ...
+2026-12-29T12:43:22.837+05:30  WARN 5 --- [eureka-server] [           main] c.n.eureka.cluster.PeerEurekaNodes       : The replica size seems to be empty. Check the route 53 DNS Registry
+2026-12-29T12:43:22.867+05:30  INFO 5 --- [eureka-server] [           main] c.n.e.registry.AbstractInstanceRegistry  : Finished initializing remote region registries. All known remote regions: []
+2026-12-29T12:43:22.867+05:30  INFO 5 --- [eureka-server] [           main] c.n.eureka.DefaultEurekaServerContext    : Initialized
+2026-12-29T12:43:23.006+05:30  INFO 5 --- [eureka-server] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-29T12:43:23.127+05:30  INFO 5 --- [eureka-server] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application EUREKA-SERVER with eureka with status UP
+2026-12-29T12:43:23.171+05:30  INFO 5 --- [eureka-server] [       Thread-8] o.s.c.n.e.server.EurekaServerBootstrap   : isAws returned false
+2026-12-29T12:43:23.173+05:30  INFO 5 --- [eureka-server] [       Thread-8] o.s.c.n.e.server.EurekaServerBootstrap   : Initialized server context
+2026-12-29T12:43:23.174+05:30  INFO 5 --- [eureka-server] [       Thread-8] c.n.e.r.PeerAwareInstanceRegistryImpl    : Got 1 instances from neighboring DS node
+2026-12-29T12:43:23.175+05:30  INFO 5 --- [eureka-server] [       Thread-8] c.n.e.r.PeerAwareInstanceRegistryImpl    : Renew threshold is: 1
+2026-12-29T12:43:23.176+05:30  INFO 5 --- [eureka-server] [       Thread-8] c.n.e.r.PeerAwareInstanceRegistryImpl    : Changing status to UP
+2026-12-29T12:43:23.180+05:30  INFO 5 --- [eureka-server] [       Thread-8] e.s.EurekaServerInitializerConfiguration : Started Eureka Server
+2026-12-29T12:43:23.261+05:30  INFO 5 --- [eureka-server] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8761 (http) with context path '/'
+2026-12-29T12:43:23.264+05:30  INFO 5 --- [eureka-server] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8761
+2026-12-29T12:43:23.393+05:30  INFO 5 --- [eureka-server] [           main] com.saalif.wtn.DiscoveryApplication      : Started DiscoveryApplication in 120.137 seconds (process running for 126.09)
+2026-12-29T12:43:23.819+05:30  INFO 5 --- [eureka-server] [0.1-8761-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-29T12:43:23.820+05:30  INFO 5 --- [eureka-server] [0.1-8761-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-29T12:43:23.828+05:30  INFO 5 --- [eureka-server] [0.1-8761-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 8 ms
+2026-12-29T12:43:28.197+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-12-29T12:43:33.202+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 3ms
+2026-12-29T12:43:38.211+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 9ms
+2026-12-29T12:43:43.214+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 2ms
+2026-12-29T12:43:48.214+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-12-29T12:43:53.214+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-12-29T12:43:58.218+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 3ms
+2026-12-29T12:44:03.301+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 82ms
+2026-12-29T12:44:08.301+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-12-29T12:44:13.306+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 4ms
+2026-12-29T12:44:18.307+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 1ms
+2026-12-29T12:44:23.323+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 1ms
+2026-12-29T12:44:28.403+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 94ms
+2026-12-29T12:44:33.487+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 84ms
+2026-12-29T12:44:38.639+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 50ms
+2026-12-29T12:44:43.583+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-12-29T12:44:48.578+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 39ms
+2026-12-29T12:44:53.578+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-12-29T12:44:58.582+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 4ms
+2026-12-29T12:45:03.585+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 3ms
+2026-12-29T12:45:08.585+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-12-29T12:45:13.585+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-12-29T12:45:16.136+05:30  INFO 5 --- [eureka-server] [.1-8761-exec-10] c.n.e.registry.AbstractInstanceRegistry  : Registered instance COURSE-SERVICE/d92bd677dde1:course-service:8082 with status UP (replication=false)
+2026-12-29T12:45:17.641+05:30  INFO 5 --- [eureka-server] [0.1-8761-exec-2] c.n.e.registry.AbstractInstanceRegistry  : Registered instance MARKS-SERVICE/d92bd677dde1:marks-service:8083 with status UP (replication=false)
+2026-12-29T12:45:18.639+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 38ms
+2026-12-29T12:45:21.392+05:30  INFO 5 --- [eureka-server] [0.1-8761-exec-8] c.n.e.registry.AbstractInstanceRegistry  : Registered instance STUDENT-SERVICE/d92bd677dde1:student-service:8081 with status UP (replication=false)
+2026-12-29T12:45:23.636+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 13ms
+2026-12-29T12:45:28.636+05:30  INFO 5 --- [eureka-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-12-29T12:45:31.884+05:30  INFO 5 --- [eureka-server] [ionShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application EUREKA-SERVER with eureka with status DOWN
+2026-12-29T12:45:31.908+05:30  INFO 5 --- [eureka-server] [0.1-8761-exec-7] c.n.e.registry.AbstractInstanceRegistry  : Registered instance COURSE-SERVICE/d92bd677dde1:course-service:8082 with status DOWN (replication=false)
+2026-12-29T12:45:31.913+05:30  INFO 5 --- [eureka-server] [0.1-8761-exec-8] c.n.e.registry.AbstractInstanceRegistry  : Registered instance MARKS-SERVICE/d92bd677dde1:marks-service:8083 with status DOWN (replication=false)
+2026-12-29T12:45:31.947+05:30  INFO 5 --- [eureka-server] [0.1-8761-exec-9] c.n.e.registry.AbstractInstanceRegistry  : Registered instance STUDENT-SERVICE/d92bd677dde1:student-service:8081 with status DOWN (replication=false)
+2026-12-29T12:45:31.990+05:30  INFO 5 --- [eureka-server] [0.1-8761-exec-9] c.n.e.registry.AbstractInstanceRegistry  : Cancelled instance COURSE-SERVICE/d92bd677dde1:course-service:8082 (replication=false)
+2026-12-29T12:45:31.990+05:30  INFO 5 --- [eureka-server] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-29T12:45:32.006+05:30  INFO 5 --- [eureka-server] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-29T12:45:32.147+05:30  INFO 5 --- [eureka-server] [ionShutdownHook] o.s.c.n.e.server.EurekaServerBootstrap   : Shutting down Eureka Server..
+2026-12-29T12:45:32.153+05:30  INFO 5 --- [eureka-server] [ionShutdownHook] c.n.eureka.DefaultEurekaServerContext    : Shutting down ...
+2026-12-29T12:45:32.161+05:30  INFO 5 --- [eureka-server] [ionShutdownHook] c.n.eureka.DefaultEurekaServerContext    : Shut down
+2026-12-29T12:45:32.272+05:30  INFO 5 --- [eureka-server] [ionShutdownHook] o.s.c.n.e.server.EurekaServerBootstrap   : Eureka Service is now shutdown...
+2026-12-29T12:45:32.321+05:30  INFO 5 --- [eureka-server] [ionShutdownHook] c.n.eureka.DefaultEurekaServerContext    : Shutting down ...
+2026-12-29T12:45:32.328+05:30  INFO 5 --- [eureka-server] [ionShutdownHook] c.n.eureka.DefaultEurekaServerContext    : Shut down
+2026-12-29T12:45:32.635+05:30  INFO 5 --- [eureka-server] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...
+2026-12-29T12:45:32.635+05:30  INFO 5 --- [eureka-server] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Completed shut down of DiscoveryClient
+
+[Cloud test directory prefixes redacted; output otherwise preserved.]

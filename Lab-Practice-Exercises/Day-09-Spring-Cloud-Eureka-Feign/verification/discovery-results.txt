@@ -1,0 +1,5 @@
+PASS: actual Eureka STUDENT-SERVICE registered UP on port 8081
+PASS: actual Eureka COURSE-SERVICE registered UP on port 8082
+PASS: actual Eureka MARKS-SERVICE registered UP on port 8083
+PASS: real Eureka dashboard HTML lists the three registered services; UI screenshot deferred.
+Feign/MySQL-dependent data calls not claimed: local MySQL listener is blocked.

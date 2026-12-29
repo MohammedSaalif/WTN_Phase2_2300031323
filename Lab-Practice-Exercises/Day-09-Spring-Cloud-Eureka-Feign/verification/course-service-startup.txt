@@ -1,0 +1,76 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-29T12:43:55.527+05:30  INFO 179 --- [course-service] [           main] com.saalif.wtn.CourseApplication         : Starting CourseApplication v1.0.0 using Java 21.0.13.1 with PID 179 (WTN-FullStack-Practice/Lab-Practice-Exercises/Day-09-Spring-Cloud-Eureka-Feign/src/course-service/target/course-service-1.0.0.jar started by agent in <isolated-test-workspace>)
+2026-12-29T12:43:55.543+05:30  INFO 179 --- [course-service] [           main] com.saalif.wtn.CourseApplication         : No active profile set, falling back to 1 default profile: "default"
+2026-12-29T12:44:27.604+05:30  INFO 179 --- [course-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=19cb929b-4857-332e-b4fa-520ac33b7a3a
+2026-12-29T12:44:51.418+05:30  INFO 179 --- [course-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8082 (http)
+2026-12-29T12:44:51.464+05:30  INFO 179 --- [course-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-29T12:44:51.465+05:30  INFO 179 --- [course-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-29T12:44:51.694+05:30  INFO 179 --- [course-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 54230 ms
+2026-12-29T12:45:08.716+05:30  INFO 179 --- [course-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-12-29T12:45:08.853+05:30  WARN 179 --- [course-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-29T12:45:08.897+05:30  INFO 179 --- [course-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-29T12:45:09.037+05:30  INFO 179 --- [course-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-29T12:45:09.312+05:30  INFO 179 --- [course-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-29T12:45:09.494+05:30  INFO 179 --- [course-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-29T12:45:09.495+05:30  INFO 179 --- [course-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-29T12:45:09.495+05:30  INFO 179 --- [course-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-29T12:45:09.495+05:30  INFO 179 --- [course-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-29T12:45:09.495+05:30  INFO 179 --- [course-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-29T12:45:09.496+05:30  INFO 179 --- [course-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-12-29T12:45:09.496+05:30  INFO 179 --- [course-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-29T12:45:14.379+05:30  INFO 179 --- [course-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-29T12:45:14.394+05:30  INFO 179 --- [course-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 5
+2026-12-29T12:45:14.412+05:30  INFO 179 --- [course-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-29T12:45:14.423+05:30  INFO 179 --- [course-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1798528514422 with initial instances count: 0
+2026-12-29T12:45:14.449+05:30  INFO 179 --- [course-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application COURSE-SERVICE with eureka with status UP
+2026-12-29T12:45:14.450+05:30  INFO 179 --- [course-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1798528514450, current=UP, previous=STARTING]
+2026-12-29T12:45:14.473+05:30  INFO 179 --- [course-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_COURSE-SERVICE/d92bd677dde1:course-service:8082: registering service...
+2026-12-29T12:45:14.605+05:30  INFO 179 --- [course-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8082 (http) with context path '/'
+2026-12-29T12:45:14.635+05:30  INFO 179 --- [course-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8082
+2026-12-29T12:45:15.086+05:30  INFO 179 --- [course-service] [           main] com.saalif.wtn.CourseApplication         : Started CourseApplication in 89.743 seconds (process running for 108.093)
+2026-12-29T12:45:16.161+05:30  INFO 179 --- [course-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_COURSE-SERVICE/d92bd677dde1:course-service:8082 - registration status: 204
+2026-12-29T12:45:19.470+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-29T12:45:19.487+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-29T12:45:19.487+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-29T12:45:19.492+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-29T12:45:19.493+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-29T12:45:19.493+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-29T12:45:19.493+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-29T12:45:19.612+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-29T12:45:24.618+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-29T12:45:24.620+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-29T12:45:24.621+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-29T12:45:24.621+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-29T12:45:24.621+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-29T12:45:24.621+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-29T12:45:24.622+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-29T12:45:25.031+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-29T12:45:30.038+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-29T12:45:30.041+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-29T12:45:30.041+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-29T12:45:30.041+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-29T12:45:30.041+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-29T12:45:30.041+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-29T12:45:30.041+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-29T12:45:30.068+05:30  INFO 179 --- [course-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-29T12:45:31.688+05:30  INFO 179 --- [course-service] [ionShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application COURSE-SERVICE with eureka with status DOWN
+2026-12-29T12:45:31.689+05:30  INFO 179 --- [course-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1798528531689, current=DOWN, previous=UP]
+2026-12-29T12:45:31.694+05:30  INFO 179 --- [course-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_COURSE-SERVICE/d92bd677dde1:course-service:8082: registering service...
+2026-12-29T12:45:31.701+05:30  INFO 179 --- [course-service] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-29T12:45:31.722+05:30  INFO 179 --- [course-service] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-29T12:45:31.851+05:30  INFO 179 --- [course-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...
+2026-12-29T12:45:31.946+05:30  INFO 179 --- [course-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_COURSE-SERVICE/d92bd677dde1:course-service:8082 - registration status: 204
+2026-12-29T12:45:31.950+05:30  INFO 179 --- [course-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Unregistering ...
+2026-12-29T12:45:32.003+05:30  INFO 179 --- [course-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_COURSE-SERVICE/d92bd677dde1:course-service:8082 - deregister  status: 200
+2026-12-29T12:45:32.007+05:30  INFO 179 --- [course-service] [ionShutdownHook] com.netflix.discovery.DiscoveryClient    : Completed shut down of DiscoveryClient
+
+[Cloud test directory prefixes redacted; output otherwise preserved.]
