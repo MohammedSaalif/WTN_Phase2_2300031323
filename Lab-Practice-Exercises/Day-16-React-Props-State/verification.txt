@@ -1,0 +1,56 @@
+[Cloud workspace path prefixes redacted and ANSI colors removed where applicable; execution results otherwise unchanged.]
+=== Day 16 real build/test on 2026-12-29 07:00:05 UTC ===
+v24.24.0
+11.21.3
+npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-16@1.0.0 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.36 kB │ gzip:  0.26 kB
+dist/assets/index-CQQh04CO.css    1.21 kB │ gzip:  0.62 kB
+dist/assets/index-Bud50_7u.js   220.79 kB │ gzip: 69.33 kB
+
+✓ built in 5.47s
+npm test (Vitest/jsdom component and behavior tests; not browser screenshots)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-16@1.0.0 test
+> vitest run --maxWorkers=1
+
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 2.1s of the 6.7s build (31%).
+
+  total  %build  calls   avg   max  callback
+   2.0s     30%      1  2.0s  2.0s  plugin vite:native-config-compat-check · transform
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+
+ RUN  v5.1.2 <project>/Lab-Practice-Exercises/Day-16-React-Props-State
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:31:11
+   Duration  62.68s (environment 91%, tests 5%, transform 2%, import 2%)
+
+npm run dev and retrieve actual Vite HTML and JSX
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wt-n-day-16@1.0.0 dev
+> vite --port 5116 --strictPort --host 127.0.0.1
+
+12:32:30 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v8.4.6  ready in 3828 ms
+
+  ➜  Local:   http://127.0.0.1:5116/
+GET /: 320 bytes HTTP 200
+GET /src/App.jsx: 12733 bytes HTTP 200
+PASS: source compiled, component tests passed, Vite real server rendered module response.
